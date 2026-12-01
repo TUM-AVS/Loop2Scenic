@@ -14,11 +14,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loop2Scenic</title>
+<title>Loop2Scenic: Self-Refining Multimodal Driving Scenario Generation with Closed-Loop Visual Feedback</title>
 <meta name="description" content="Loop2Scenic: a self-refining agentic framework with closed-loop visual feedback for multimodal safety-critical driving scenario generation.">
-<meta property="og:title" content="Loop2Scenic">
+<link rel="canonical" href="https://tum-avs.github.io/Loop2Scenic/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tum-avs.github.io/Loop2Scenic/">
+<meta property="og:title" content="Loop2Scenic: Self-Refining Multimodal Driving Scenario Generation">
 <meta property="og:description" content="Self-refining multimodal Scenic scenario generation with closed-loop visual feedback in CARLA.">
-<meta property="og:image" content="assets/fig/00_concept.webp">
+<meta property="og:image" content="https://tum-avs.github.io/Loop2Scenic/assets/og/loop2scenic_card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Loop2Scenic: open-loop and semi-loop Scenic generation compared with Loop2Scenic's multimodal retrieval and VLM critic loop.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Loop2Scenic: Self-Refining Multimodal Driving Scenario Generation">
+<meta name="twitter:description" content="Self-refining multimodal Scenic scenario generation with closed-loop visual feedback in CARLA.">
+<meta name="twitter:image" content="https://tum-avs.github.io/Loop2Scenic/assets/og/loop2scenic_card.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -196,6 +206,7 @@ details.abs p{color:var(--ink-2);margin:14px 0 0}
 .armed.in .bar .fl{transform:scaleX(1)}
 @media (max-width:560px){.bar{grid-template-columns:96px minmax(0,1fr) 46px;font-size:13px}}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.two>*{min-width:0}
 @media (max-width:900px){.two{grid-template-columns:1fr}}
 .dumb{display:flex;flex-direction:column;gap:14px;margin-top:6px}
 .dl{display:grid;grid-template-columns:96px minmax(0,1fr) 112px;align-items:center;gap:10px;font-size:14px}
@@ -265,7 +276,17 @@ table.data td.pp b{color:var(--navy)}
 .cl-grid.one{grid-template-columns:1fr}
 .cl-grid.one .fig img{max-width:980px;margin:0 auto;display:block}
 .pair{color:var(--muted);white-space:nowrap}
+.qline .ql{display:inline-block;margin-right:8px;font:600 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);vertical-align:1px}
 .pair b{color:var(--navy)}
+
+/* ---------- figure lightbox ---------- */
+.fig img.zoomable{cursor:zoom-in}
+.fig img.zoomable:focus-visible{outline:3px solid var(--ours);outline-offset:3px}
+dialog#lb{border:0;border-radius:12px;padding:14px;max-width:96vw;max-height:94vh;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog#lb::backdrop{background:rgba(10,20,32,.78)}
+#lb img{display:block;max-width:calc(96vw - 28px);max-height:calc(94vh - 90px);width:auto;height:auto;margin:0 auto}
+#lb p{margin:10px 4px 0;font-size:13.5px;color:var(--muted);max-width:1100px}
+#lb .lbx{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font:600 20px/1 Inter,sans-serif;color:var(--ink-2);cursor:pointer}
 
 /* ---------- citation ---------- */
 pre.bib{background:#0f1720;color:#dbe6f3;border-radius:12px;padding:20px;overflow-x:auto;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0}
@@ -297,7 +318,11 @@ table.bm th.ours{color:var(--navy)}
 table.bm td{padding:5px 8px;border-top:1px solid var(--line)}
 table.bm td:first-child{white-space:nowrap;color:var(--ink-2)}
 table.bm tr.all td{border-top:2px solid #cfd6de;font-weight:600}
-.cb{position:relative;height:24px;background:#f1f3f6;border-radius:4px;overflow:hidden}
+.cbw{display:flex;align-items:center;gap:8px}
+.cbw .cb{flex:1;min-width:40px}
+.cbw .cv{flex:none;width:34px;text-align:right;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;color:#16202b}
+td.ours .cbw .cv{color:var(--navy)}
+.cb{position:relative;height:20px;background:#f1f3f6;border-radius:4px;overflow:hidden}
 .cb i{position:absolute;left:0;top:0;bottom:0;background:var(--base);border-radius:0 4px 4px 0}
 .cb span{position:absolute;left:7px;top:0;line-height:24px;font-size:12.5px;font-variant-numeric:tabular-nums;color:#16202b;font-weight:600}
 td.ours .cb i{background:var(--ours)} td.ours .cb span{color:#fff}
@@ -416,7 +441,7 @@ td.ours .cb i{background:var(--ours)} td.ours .cb span{color:#fff}
     <div class="stat"><b data-count="100" data-suffix="%">100%</b><span>compilation success rate (CSR)</span></div>
     <div class="stat"><b data-count="80.2" data-dec="1" data-suffix="%">80.2%</b><span>framework accuracy (FA), five rounds</span></div>
     <div class="stat"><b data-count="250">250</b><span>benchmark queries, five input modalities</span></div>
-    <div class="stat"><b data-count="6">6</b><span>driving stacks tested in closed loop</span></div>
+    <div class="stat"><b data-count="6">6</b><span>driving policies tested in closed loop: 3 VLA stacks, 3 RL policies</span></div>
   </div>
 </section>
 
@@ -445,7 +470,7 @@ td.ours .cb i{background:var(--ours)} td.ours .cb span{color:#fff}
     <div class="contribs" style="margin-top:28px">
       <div class="card contrib rv"><div class="k">1</div><h3>Self-refining, closed-loop pipeline</h3><p>A self-refining, closed-loop pipeline for safety-critical driving scenario generation, combining multimodal retrieval and VLM feedback to refine Scenic programs.</p></div>
       <div class="card contrib rv"><div class="k">2</div><h3>Multimodal benchmark</h3><p>A multimodal benchmark of 250 safety-critical queries across five input modalities from simulator-generated and real-world sources, on which Loop2Scenic and four state-of-the-art methods are evaluated.</p></div>
-      <div class="card contrib rv"><div class="k">3</div><h3>Closed-loop testing</h3><p>Evaluation against four state-of-the-art methods on executability, query alignment, and scenario criticality, and closed-loop testing of three modular driving systems and three VLA driving stacks under non-reactive and reactive traffic.</p></div>
+      <div class="card contrib rv"><div class="k">3</div><h3>Closed-loop testing</h3><p>Evaluation against four state-of-the-art methods on executability, query alignment, and scenario criticality, and closed-loop testing of three state-input RL policies and three VLA driving stacks under non-reactive and reactive traffic.</p></div>
     </div>
 <!-- R3:sota -->
     <div class="card chart-card rv" id="sotaCard" style="margin-top:24px;margin-bottom:22px">
@@ -532,7 +557,7 @@ td.ours .cb i{background:var(--ours)} td.ours .cb span{color:#fff}
   <div class="wrap">
     <div class="eyebrow rv">Simulation</div>
     <h2 class="mask"><span>From query to CARLA scenario</span></h2>
-    <p class="lead rv">One generated scenario per input modality: the benchmark query on the left, and the five-round Loop2Scenic scenario executed in CARLA on the right, in first-person and bird's-eye views.</p>
+    <p class="lead rv">Up to three generated scenarios per input modality, each with 100% scenario quality: the benchmark query and the five-round Loop2Scenic scenario executed in CARLA, in first-person and bird's-eye views.</p>
     <div class="tabs" role="tablist" aria-label="Input modality" id="tabs"></div>
     <div id="panels"></div>
     <p class="note rv">Bird's-eye legend: green = ego vehicle, yellow = adversarial actors, orange = props, dots = traffic lights. The clips are re-runs of each final five-round program in CARLA, cut once the scenario has played out; scores are the VLM judge's scenario quality for that program. Both views play at 1.5× speed.</p>
@@ -616,7 +641,7 @@ td.ours .cb i{background:var(--ours)} td.ours .cb span{color:#fff}
 
       <div class="card chart-card rv" id="osChart">
         <h3>Scenario criticality (SafeBench)</h3>
-        <p class="sub">Observed mean overall score (OS), averaged over SAC, PPO and TD3, on each baseline's matched queries; lower OS means more safety-critical scenarios. Five-round Loop2Scenic achieves lower OS than all four baselines under each RL policy, with 2.7–14.1% lower policy-averaged OS.</p>
+        <p class="sub">Observed mean overall score (OS), averaged over SAC, PPO and TD3, on each baseline's matched queries; lower OS means more safety-critical scenarios. With five refinement rounds, Loop2Scenic achieves the lowest observed OS across three RL policies on matched queries, with policy-averaged scores 2.7–14.1% lower than the four baselines.</p>
         <div class="dumb" id="dumb"></div>
         <div class="legend"><span><i style="background:var(--base)"></i>Baseline</span><span><i style="background:var(--ours)"></i>Loop2Scenic (5 rounds)</span></div>
       </div>
@@ -762,7 +787,7 @@ td.ours .cb i{background:var(--ours)} td.ours .cb span{color:#fff}
 <!-- /R3:vla -->
     <div class="card chart-card rv" style="margin-top:22px">
       <h3>Closed-loop episodes</h3>
-      <p class="sub">The three VLA driving stacks in the same generated scenario, under non-reactive and reactive traffic (front-camera views, 2× speed).</p>
+      <p class="sub">The three VLA driving stacks in the same generated scenario, under non-reactive and reactive traffic (front-camera views, 2× speed). The three scenarios come from text queries among the 250 five-round scenarios of the driving evaluation; the figure above shows a different scenario, from an image-only query. Collision times count from the start of each episode.</p>
       <div class="ex" id="dpick" role="group" aria-label="Scenario"><span class="exlab">Scenario</span></div>
       <div id="dsets"></div>
     </div>
@@ -797,8 +822,9 @@ td.ours .cb i{background:var(--ours)} td.ours .cb span{color:#fff}
 
 </main>
 <footer>
-  <div class="wrap foot"><div class="logos plain"><img src="assets/logos/tum.png" alt="Technical University of Munich" width="307" height="160"><img src="assets/logos/avs.png" alt="Autonomous Vehicle Systems Lab, TUM" width="170" height="160"><img src="assets/logos/ucl.png" alt="University College London" width="570" height="160"></div><span>Professorship of Autonomous Vehicle Systems, Technical University of Munich · University College London</span></div>
+  <div class="wrap foot"><div class="logos plain"><img src="assets/logos/tum.png" alt="Technical University of Munich" width="307" height="160"><img src="assets/logos/avs.png" alt="Autonomous Vehicle Systems Lab, TUM" width="170" height="160"><img src="assets/logos/ucl.png" alt="University College London" width="570" height="160"></div><span>Professorship of Autonomous Vehicle Systems, Technical University of Munich · University College London · Data Analytics and Machine Learning Group, Technical University of Munich</span></div>
 </footer>
+<dialog id="lb" aria-label="Enlarged figure"><button class="lbx" type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
@@ -882,6 +908,22 @@ td.ours .cb i{background:var(--ours)} td.ours .cb span{color:#fff}
   }
   vt.addEventListener('click', ()=>setVids(!vidsOn)); setVids(vidsOn);
 
+  /* ---------- click-to-enlarge figures ---------- */
+  (function(){
+    const lb = document.getElementById('lb'); if (!lb || !lb.showModal) return;
+    const big = lb.querySelector('img'), cap = lb.querySelector('p');
+    document.querySelectorAll('figure.fig img').forEach(img=>{
+      img.classList.add('zoomable'); img.tabIndex = 0; img.setAttribute('role','button'); img.title = 'Click to enlarge';
+      img.setAttribute('aria-label', 'Enlarge figure: ' + (img.alt || ''));
+      const open = ()=>{ big.src = img.currentSrc || img.src; big.alt = img.alt || '';
+        const fc = img.closest('figure').querySelector('figcaption'); cap.textContent = fc ? fc.textContent : ''; lb.showModal(); };
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', e=>{ if (e.key==='Enter' || e.key===' ') { e.preventDefault(); open(); } });
+    });
+    lb.querySelector('.lbx').addEventListener('click', ()=>lb.close());
+    lb.addEventListener('click', e=>{ if (e.target === lb) lb.close(); });
+  })();
+
   /* ---------- reveals ---------- */
   const rio = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); rio.unobserve(en.target);} }),{threshold:.14});
   document.querySelectorAll('.rv,.mask,.armed').forEach(el=>{
@@ -920,12 +962,18 @@ td.ours .cb i{background:var(--ours)} td.ours .cb span{color:#fff}
   xt.addEventListener('click', e=>{ const b=e.target.closest('.tab'); if(!b) return;
     xt.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected','false')); b.setAttribute('aria-selected','true');
     document.querySelectorAll('#more-results .xpanel').forEach(x=>x.classList.toggle('on', x.id===b.getAttribute('aria-controls'))); });
+  xt.addEventListener('keydown', e=>{
+    const all=[...xt.querySelectorAll('.tab')], i=all.indexOf(document.activeElement); if(i<0) return; let j=null;
+    if(e.key==='ArrowRight') j=(i+1)%all.length; if(e.key==='ArrowLeft') j=(i-1+all.length)%all.length;
+    if(e.key==='Home') j=0; if(e.key==='End') j=all.length-1;
+    if(j!==null){ all[j].focus(); all[j].click(); e.preventDefault(); }
+  });
   // 1) per-modality bar matrix
   (function(){
     const M = SUPP.modality_fa, meth = M.methods;
     let h = '<table class="bm"><thead><tr><th>Modality</th>'+meth.map((m,i)=>'<th class="'+(i===4?'ours':'')+'">'+m+'</th>').join('')+'</tr></thead><tbody>';
     Object.entries(M.rows).forEach(([mod, vals])=>{
-      h += '<tr class="'+(mod==='All'?'all':'')+'"><td>'+mod+'</td>'+vals.map((v,i)=>'<td class="'+(i===4?'ours':'')+'"><div class="cb" role="img" aria-label="'+meth[i]+' '+v.toFixed(1)+'"><i style="width:'+v+'%"></i><span>'+v.toFixed(1)+'</span></div></td>').join('')+'</tr>';
+      h += '<tr class="'+(mod==='All'?'all':'')+'"><td>'+mod+'</td>'+vals.map((v,i)=>'<td class="'+(i===4?'ours':'')+'"><div class="cbw"><div class="cb" role="img" aria-label="'+meth[i]+' '+v.toFixed(1)+'"><i style="width:'+v+'%"></i></div><span class="cv">'+v.toFixed(1)+'</span></div></td>').join('')+'</tr>';
     });
     document.getElementById('modTable').innerHTML = h + '</tbody></table>';
   })();
@@ -1010,7 +1058,7 @@ td.ours .cb i{background:var(--ours)} td.ours .cb span{color:#fff}
     const pick = document.getElementById('dpick'), sets = document.getElementById('dsets');
     DRIVE.forEach((d,k)=>{
       const b = document.createElement('button'); b.type='button'; b.textContent = (k+1); b.setAttribute('aria-pressed', k===0?'true':'false'); pick.appendChild(b);
-      let h = '<div class="dset'+(k===0?' on':'')+'" style="display:'+(k===0?'block':'none')+'"><p class="qline">'+esc(d.text)+'</p><div class="dgrid"><div class="corner"></div>'+P.map(p=>'<div class="ch">'+p[1]+'</div>').join('');
+      let h = '<div class="dset'+(k===0?' on':'')+'" style="display:'+(k===0?'block':'none')+'"><p class="qline"><span class="ql">Text query</span>'+esc(d.text)+'</p><div class="dgrid"><div class="corner"></div>'+P.map(p=>'<div class="ch">'+p[1]+'</div>').join('');
       MODES.forEach(([m,ml])=>{ h += '<div class="rh">'+ml+'</div>';
         P.forEach(([pk,pl])=>{ const e = d.eps[pk+'|'+m]; const col = e.outcome==='collision';
           h += '<div class="dcell"><video class="lazyv" muted loop playsinline preload="none" poster="assets/drive/'+e.file+'.jpg" aria-label="'+pl+', '+ml.toLowerCase()+' traffic: '+e.outcome+'"><source data-src="assets/drive/'+e.file+'.mp4" type="video/mp4"></video>'+
