@@ -3,11 +3,11 @@
   Loop2Scenic project page (GitHub Pages, served under /Loop2Scenic/).
   Story order: motivation -> contributions -> method -> benchmark -> simulation videos -> results -> citation.
   Techniques (epic-design catalogue, applied selectively for a research page):
-    - 3-layer hero (depth-0 dimmed CARLA clip, depth-1 glow, depth-4 text) with scroll parallax
+    - 3-layer hero (depth-0 crossfaded reel of generated CARLA scenarios with slow drift, depth-1 legibility gradient, depth-4 text) with scroll parallax
     - masked line reveal on headings, word-by-word scroll lighting on the motivation statement
     - stagger reveals for cards, pinned step-through for the refinement loop (desktop only)
-    - lazy, muted, playsinline videos that play only while visible
-    - prefers-reduced-motion and pointer:coarse fallbacks (everything static and visible)
+    - lazy, muted, playsinline videos that play only while visible; a nav toggle pauses every video (WCAG 2.2.2)
+    - prefers-reduced-motion and pointer:coarse fallbacks (decorative motion off; the scenario videos are content and keep playing)
   All text and numbers are taken from the paper (abstract, introduction, Tables 2-4).
 -->
 <html lang="en">
@@ -60,12 +60,22 @@ nav.top.solid .brand{color:var(--navy)}
 nav.top.solid a.l{color:var(--ink-2)}
 nav.top.solid a.l:hover{color:var(--ours)}
 @media (max-width:820px){nav.top a.l{display:none}}
+nav.top .vt{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;display:inline-grid;place-items:center;cursor:pointer;padding:0}
+nav.top .vt svg{width:13px;height:13px;fill:currentColor}
+nav.top .vt .i-play{display:none} nav.top .vt[aria-pressed="true"] .i-play{display:block} nav.top .vt[aria-pressed="true"] .i-pause{display:none}
+nav.top .vt:hover{border-color:#fff} nav.top .vt:focus-visible{outline:2px solid #9fc7ff;outline-offset:2px}
+nav.top.solid .vt{color:var(--ink-2);border-color:var(--line)} nav.top.solid .vt:hover{color:var(--ours);border-color:var(--ours)}
 
 /* ---------- hero (3 depth layers) ---------- */
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:var(--navy);color:#fff}
 .layer{position:absolute;inset:0;pointer-events:none}
-.depth-0 video{width:100%;height:100%;object-fit:cover;filter:blur(3px) saturate(.9) brightness(.42);transform:scale(1.08)}
-.depth-1{background:radial-gradient(60% 50% at 20% 25%,rgba(64,140,230,.35),transparent 70%),radial-gradient(50% 45% at 85% 80%,rgba(29,95,173,.45),transparent 70%),linear-gradient(180deg,rgba(14,42,71,.35),rgba(14,42,71,.85))}
+.depth-0 video{width:100%;height:100%;object-fit:cover;filter:blur(.6px) saturate(.95) brightness(.68);transform:scale(1.06);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.06) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-1.5%,-1%,0)}}
+.depth-1{background:linear-gradient(90deg,rgba(14,42,71,.9) 0%,rgba(14,42,71,.76) 38%,rgba(14,42,71,.5) 68%,rgba(14,42,71,.3) 100%),linear-gradient(180deg,rgba(14,42,71,.25) 0%,transparent 30%,transparent 62%,rgba(14,42,71,.9) 100%),radial-gradient(55% 45% at 18% 30%,rgba(64,140,230,.22),transparent 70%)}
+.hero .content{text-shadow:0 1px 14px rgba(6,20,36,.45)}
+.hero .content .btn,.hero .content .logos{text-shadow:none}
+.hero .bgcap{position:absolute;right:20px;bottom:18px;z-index:2;font:500 12px/1.3 Inter,sans-serif;color:rgba(255,255,255,.72);background:rgba(14,42,71,.55);padding:6px 10px;border-radius:6px;pointer-events:none}
+@media (max-width:640px){.hero .bgcap{display:none}}
 .hero .content{position:relative;z-index:2;padding:120px 20px 80px;max-width:var(--maxw);margin:0 auto;width:100%}
 .hero h1{font-size:clamp(34px,6.2vw,72px);letter-spacing:-.01em}
 .hero h1 .name{display:block;color:#9fc7ff}
@@ -211,10 +221,49 @@ table.data th,table.data td{padding:7px 8px;border-bottom:1px solid var(--line);
 table.data th:first-child,table.data td:first-child{text-align:left}
 table.data tr.ours td{font-weight:700;color:var(--navy);background:var(--tint)}
 .tscroll{overflow-x:auto}
+/* ---------- full paper tables (R3) ---------- */
+table.data tr.sub2 td{font-weight:600;color:var(--ink)}
+table.data.full{font-size:12.5px}
+table.data.full th{white-space:nowrap;vertical-align:bottom}
+table.data th.grp{text-align:center;color:var(--ink-2);font-weight:600;border-bottom:1px solid var(--line)}
+table.data .hl{background:#f3f7fc}
+table.data tr.ours td.hl{background:#dce8f6}
+table.data tr.sub td{color:var(--muted);font-weight:600;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding-top:14px;background:none}
+table.data td small.cs{display:block;color:var(--muted);font-size:11.5px;font-weight:400}
+table.data.full td:first-child{white-space:nowrap}
+table.data thead tr+tr th:first-child{text-align:right}
+table.data td.pp small{display:block;color:var(--muted);font-size:11.5px;line-height:1.2}
+table.data td.pp b{color:var(--navy)}
+#t3Card table.data.full th,#t3Card table.data.full td{padding:7px 5px}
+.fm td,.fm th{text-align:center !important}
+.fm td:first-child,.fm th:first-child{text-align:left !important}
+.ck{color:var(--ok);font-weight:700}
+.cx{color:#b8bfc8}
+.lv{display:inline-block;vertical-align:-3px}
+.tnote{font-size:12.5px;color:var(--muted);margin:12px 0 0;line-height:1.55}
+.cis{border-collapse:separate;border-spacing:6px;width:100%;font-variant-numeric:tabular-nums}
+.cis th{font-size:12.5px;color:var(--ink-2);font-weight:600;text-align:center;padding:2px}
+.cis th:first-child{text-align:right;padding-right:6px}
+.cis td{padding:0}
+.cis .c{display:block;border-radius:8px;padding:8px 6px;text-align:center;font-size:12px}
+.cis .c b{display:block;font-size:14.5px}
+.cis .c.sig{outline:2px solid var(--navy);outline-offset:-2px}
+#sotaCard{max-width:760px;margin-left:auto;margin-right:auto;padding:18px 20px}
+#sotaCard h3{font-size:17px}
+#sotaCard .sub{font-size:13px;margin-bottom:6px}
+#sotaCard table.data.full{font-size:12px;margin-top:4px}
+#sotaCard table.data.full th,#sotaCard table.data.full td{padding:3px 5px}
+#sotaCard table.data tr.sub td{padding-top:7px;font-size:10.5px}
+#sotaCard .lv svg{width:13px;height:13px}
+#sotaCard .tnote{font-size:11.5px;margin-top:8px}
+.takeaway{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--ours);background:var(--tint);border-radius:0 8px 8px 0;font-size:14px;color:var(--ink)}
+/* /R3 css */
 
 /* ---------- closed loop ---------- */
 .cl-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
 @media (max-width:980px){.cl-grid{grid-template-columns:1fr}}
+.cl-grid.one{grid-template-columns:1fr}
+.cl-grid.one .fig img{max-width:980px;margin:0 auto;display:block}
 .pair{color:var(--muted);white-space:nowrap}
 .pair b{color:var(--navy)}
 
@@ -230,6 +279,77 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:13.5px;border-top:1px so
 .mask>span{display:block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .mask.in>span{transform:none}
 
+
+/* ---------- example picker (scenario gallery) ---------- */
+.ex{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}
+.ex button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink-2);padding:7px 12px;border-radius:8px;font:600 12.5px/1 Inter,sans-serif;cursor:pointer}
+.ex button[aria-pressed="true"]{border-color:var(--ours);color:var(--ours);background:var(--tint)}
+.ex .exlab{font:700 11.5px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.panel .body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:22px}
+.panel.on{display:block}
+@media (max-width:900px){.panel .body{grid-template-columns:1fr}}
+/* ---------- results explorer ---------- */
+.xpanel{display:none}.xpanel.on{display:block}
+.xnote{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+table.bm{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px}
+table.bm th{font-weight:600;color:var(--ink-2);text-align:left;padding:6px 8px;font-size:12.5px;white-space:nowrap}
+table.bm th.ours{color:var(--navy)}
+table.bm td{padding:5px 8px;border-top:1px solid var(--line)}
+table.bm td:first-child{white-space:nowrap;color:var(--ink-2)}
+table.bm tr.all td{border-top:2px solid #cfd6de;font-weight:600}
+.cb{position:relative;height:24px;background:#f1f3f6;border-radius:4px;overflow:hidden}
+.cb i{position:absolute;left:0;top:0;bottom:0;background:var(--base);border-radius:0 4px 4px 0}
+.cb span{position:absolute;left:7px;top:0;line-height:24px;font-size:12.5px;font-variant-numeric:tabular-nums;color:#16202b;font-weight:600}
+td.ours .cb i{background:var(--ours)} td.ours .cb span{color:#fff}
+.hb{display:flex;flex-direction:column;gap:8px}
+.hb .r{display:grid;grid-template-columns:230px minmax(0,1fr) 120px;align-items:center;gap:12px;font-size:14px}
+.hb .r .nm{color:var(--ink-2);text-align:right}
+.hb .r .tr{display:block;height:22px;background:#f1f3f6;border-radius:4px;overflow:hidden}
+.hb .r .fl{display:block;height:100%;background:var(--base);border-radius:0 4px 4px 0}
+.hb .r.ours .fl{background:var(--ours)} .hb .r.ours .nm{color:var(--navy);font-weight:700}
+.hb .r .v{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+.hb .r .v small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;line-height:1.2}
+@media (min-width:641px){#bbChart .r{grid-template-columns:300px minmax(0,1fr) 120px}}
+@media (max-width:640px){.hb .r{grid-template-columns:110px minmax(0,1fr) 84px;font-size:12.5px}}
+.tag{display:inline-block;font:600 10.5px/1 Inter,sans-serif;padding:3px 6px;border-radius:4px;background:#eef1f4;color:var(--ink-2);margin-left:6px;vertical-align:1px}
+.tag.local{background:#e9f4ee;color:#1f6a43}
+.heat{border-collapse:separate;border-spacing:3px;font-size:13px;width:100%}
+.heat th{font-weight:600;color:var(--ink-2);font-size:12.5px;padding:4px 6px;text-align:center;white-space:nowrap}
+.heat th.rl{text-align:right}
+.heat td{height:38px;text-align:center;border-radius:6px;font-variant-numeric:tabular-nums;font-weight:600;position:relative}
+.heat td.sig{box-shadow:inset 0 0 0 2px #0e2a47}
+.heat td.dep{box-shadow:inset 0 0 0 2px #0e2a47}
+.legend2{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);margin-top:12px;flex-wrap:wrap}
+.legend2 .ramp{width:180px;height:10px;border-radius:5px}
+.legend2 .box{display:inline-block;width:14px;height:14px;border-radius:3px;box-shadow:inset 0 0 0 2px #0e2a47;vertical-align:-3px;margin-right:6px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{padding:18px 20px}
+.tile b{display:block;font:700 34px/1 "Source Serif 4",serif;color:var(--ours)}
+.tile span{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.tile .h{font-weight:600;color:var(--ink);font-size:14px;margin-bottom:10px}
+@media (max-width:760px){.tiles{grid-template-columns:1fr}}
+.jgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start;margin-top:18px}
+@media (max-width:900px){.jgrid{grid-template-columns:1fr}}
+.lc svg{width:100%;max-width:860px;height:auto;overflow:visible;display:block;margin:0 auto}
+/* ---------- closed-loop video grid ---------- */
+.dgrid{display:grid;grid-template-columns:88px repeat(3,minmax(0,1fr));gap:10px;align-items:center}
+.dgrid .ch{font:600 13px/1.2 Inter,sans-serif;color:var(--navy);text-align:center}
+.dgrid .rh{font:700 11.5px/1.3 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.dcell{position:relative}
+.dcell video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#0b0f14}
+.badge{position:absolute;left:8px;top:8px;font:600 11.5px/1 Inter,sans-serif;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);display:inline-flex;align-items:center;gap:5px}
+.badge.col{color:#9a2a31}.badge.ok{color:#1f6a43}
+.badge svg{width:12px;height:12px}
+@media (max-width:760px){.dgrid{grid-template-columns:1fr}.dgrid .ch,.dgrid .corner{display:none}.dgrid .rh{margin-top:8px}}
+.qline{font-family:"Source Serif 4",serif;font-size:16.5px;color:var(--ink);margin:4px 0 16px}
+
+
+/* ---------- institution logos ---------- */
+.logos{display:inline-flex;flex-wrap:wrap;align-items:center;gap:22px;background:#fff;border-radius:12px;padding:10px 18px;margin-top:26px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.logos img{height:34px;width:auto}
+.logos.plain{background:none;box-shadow:none;padding:0;margin:0 0 14px}
+.foot{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+@media (max-width:560px){.logos{gap:14px;padding:8px 12px}.logos img{height:26px}}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv,.mask>span{opacity:1!important;transform:none!important}
@@ -250,18 +370,21 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:13.5px;border-top:1px so
     <a class="l" href="#benchmark">Benchmark</a>
     <a class="l" href="#scenarios">Scenarios</a>
     <a class="l" href="#results">Results</a>
+    <a class="l" href="#closed-loop">Driving</a>
     <a class="l" href="#citation">Citation</a>
+    <button class="vt" id="vidToggle" type="button" aria-pressed="false" aria-label="Pause all videos" title="Pause all videos"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8c0 .5.5.8.9.5l8.1-5.4c.4-.2.4-.8 0-1L5.4 2.1c-.4-.3-.9 0-.9.5z"/></svg></button>
   </div>
 </nav>
 
 <!-- ================= HERO ================= -->
 <header class="scene hero" id="top" data-scene="hero">
   <div class="layer depth-0" data-depth="0" aria-hidden="true">
-    <video id="heroVid" muted loop playsinline preload="metadata" poster="assets/video/text-image_fpv.jpg">
-      <source src="assets/video/text-image_fpv.mp4" type="video/mp4">
+    <video id="heroVid" muted loop playsinline preload="auto" poster="assets/video/hero_reel_v2.jpg">
+      <source src="assets/video/hero_reel_v2.mp4" type="video/mp4">
     </video>
   </div>
   <div class="layer depth-1" data-depth="1" aria-hidden="true"></div>
+  <p class="bgcap">Background: scenarios generated by Loop2Scenic in CARLA</p>
   <div class="content depth-4" data-depth="4">
     <div class="eyebrow" style="color:#9fc7ff">Multimodal scenario generation · CARLA · Scenic</div>
     <h1><span class="mask"><span class="name">Loop2Scenic</span></span></h1>
@@ -278,9 +401,11 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:13.5px;border-top:1px so
     <div class="btns rv">
       <a class="btn" aria-disabled="true" role="link" tabindex="-1">Paper <span class="soon">· arXiv coming soon</span></a>
       <a class="btn" aria-disabled="true" role="link" tabindex="-1">Code <span class="soon">· coming soon</span></a>
+      <a class="btn" href="#benchmark">Benchmark</a>
       <a class="btn primary" href="#scenarios">Watch scenarios</a>
       <a class="btn" href="#citation">BibTeX</a>
     </div>
+    <div class="logos rv"><img src="assets/logos/tum.png" alt="Technical University of Munich" width="307" height="160"><img src="assets/logos/avs.png" alt="Autonomous Vehicle Systems Lab, TUM" width="170" height="160"><img src="assets/logos/ucl.png" alt="University College London" width="570" height="160"></div>
   </div>
   <div class="cue" aria-hidden="true">Scroll</div>
 </header>
@@ -305,7 +430,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:13.5px;border-top:1px so
       <div class="card lim rv"><div class="n">Limitation 1</div><h3>Limited query-alignment feedback</h3><p>Open-loop methods generate or assemble Scenic programs for execution in CARLA without using rendered scenarios to guide refinement. Code-feedback loops use compiler or runtime errors to improve executability, but these checks do not establish whether the rendered scenario matches the query.</p></div>
       <div class="card lim rv"><div class="n">Limitation 2</div><h3>Limited multimodal retrieval</h3><p>Methods such as Talk2Traffic use a VLM to convert visual inputs into text and retrieve code snippets indexed by text alone, which ignores how a stored scenario unfolds in simulation.</p></div>
     </div>
-    <figure class="card fig rv" style="max-width:880px;margin:0 auto">
+    <figure class="card fig rv" style="max-width:600px;margin:0 auto">
       <img src="assets/fig/00_concept.webp" width="2159" height="1520" loading="lazy" alt="Three pipelines: open-loop and semi-loop Scenic generation (top), and Loop2Scenic with multimodal retrieval and a VLM critic that sends repair and regeneration feedback from the rendered video (bottom).">
       <figcaption>Scenic scenario generation with open-loop (top), semi-loop (middle), and Loop2Scenic's multimodal retrieval and VLM-based visual feedback for repair and regeneration (bottom).</figcaption>
     </figure>
@@ -322,6 +447,34 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:13.5px;border-top:1px so
       <div class="card contrib rv"><div class="k">2</div><h3>Multimodal benchmark</h3><p>A multimodal benchmark of 250 safety-critical queries across five input modalities from simulator-generated and real-world sources, on which Loop2Scenic and four state-of-the-art methods are evaluated.</p></div>
       <div class="card contrib rv"><div class="k">3</div><h3>Closed-loop testing</h3><p>Evaluation against four state-of-the-art methods on executability, query alignment, and scenario criticality, and closed-loop testing of three modular driving systems and three VLA driving stacks under non-reactive and reactive traffic.</p></div>
     </div>
+<!-- R3:sota -->
+    <div class="card chart-card rv" id="sotaCard" style="margin-top:24px;margin-bottom:22px">
+      <h3>Comparison of Scenic scenario generation methods</h3>
+      <p class="sub">Loop2Scenic is the only compared method combining multimodal input and RAG with iterative generation and reactive traffic.</p>
+      <div class="tscroll"><table class="data full fm">
+        <thead><tr><th rowspan="2">Method</th><th rowspan="2">UI</th><th class="grp" colspan="3">Input</th><th class="grp" colspan="4">RAG</th><th rowspan="2">G</th><th rowspan="2">Loop</th><th rowspan="2">Bench.</th></tr>
+        <tr><th>T</th><th>I</th><th>V</th><th>T</th><th>C</th><th>S</th><th>V</th></tr></thead>
+        <tbody>
+          <tr class="sub"><td colspan="13">Assemble</td></tr>
+          <tr><td>ChatScene</td><td><span class="cx" aria-label="no">✕</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td title="separate scenario components">C</td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Loop: open" title="Loop: open"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Benchmark: modular ADS" title="Benchmark: modular ADS"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 7 L7 1.5 A5.5 5.5 0 0 1 12.50 7.00 Z" fill="currentColor"/></svg></span></td></tr>
+          <tr><td>Ext-Scenic</td><td><span class="cx" aria-label="no">✕</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td title="separate scenario components">C</td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Loop: open" title="Loop: open"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Benchmark: modular ADS" title="Benchmark: modular ADS"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 7 L7 1.5 A5.5 5.5 0 0 1 12.50 7.00 Z" fill="currentColor"/></svg></span></td></tr>
+          <tr><td>TrafficAlign</td><td><span class="cx" aria-label="no">✕</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td title="separate scenario components">C</td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Loop: open" title="Loop: open"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Benchmark: modular ADS" title="Benchmark: modular ADS"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 7 L7 1.5 A5.5 5.5 0 0 1 12.50 7.00 Z" fill="currentColor"/></svg></span></td></tr>
+          <tr class="sub"><td colspan="13">Generation</td></tr>
+          <tr><td>ScenicNL</td><td><span class="cx" aria-label="no">✕</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td title="full DSL">F</td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Loop: code checks or human" title="Loop: code checks or human"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 7 L7 1.5 A5.5 5.5 0 0 1 12.50 7.00 Z" fill="currentColor"/></svg></span></td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Benchmark: none" title="Benchmark: none"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></td></tr>
+          <tr><td>Dashcam2Sim</td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td title="full DSL">F</td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Loop: indirect visual feedback" title="Loop: indirect visual feedback"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 7 L7 1.5 A5.5 5.5 0 0 1 7.00 12.50 Z" fill="currentColor"/></svg></span></td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Benchmark: none" title="Benchmark: none"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></td></tr>
+          <tr><td>Talk2Traffic</td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td title="separate scenario components">C</td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Loop: code checks or human" title="Loop: code checks or human"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 7 L7 1.5 A5.5 5.5 0 0 1 12.50 7.00 Z" fill="currentColor"/></svg></span></td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Benchmark: modular ADS" title="Benchmark: modular ADS"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 7 L7 1.5 A5.5 5.5 0 0 1 12.50 7.00 Z" fill="currentColor"/></svg></span></td></tr>
+          <tr><td>Rubavicius et al.</td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td title="full DSL">F</td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Loop: code checks or human" title="Loop: code checks or human"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 7 L7 1.5 A5.5 5.5 0 0 1 12.50 7.00 Z" fill="currentColor"/></svg></span></td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Benchmark: none" title="Benchmark: none"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></td></tr>
+          <tr><td>NL2Scenic</td><td><span class="cx" aria-label="no">✕</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td title="full DSL">F</td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Loop: open" title="Loop: open"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Benchmark: none" title="Benchmark: none"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></td></tr>
+          <tr><td>ScenGE</td><td><span class="cx" aria-label="no">✕</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td title="full DSL">F</td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Loop: open" title="Loop: open"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Benchmark: plus end-to-end models" title="Benchmark: plus end-to-end models"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 7 L7 1.5 A5.5 5.5 0 0 1 7.00 12.50 Z" fill="currentColor"/></svg></span></td></tr>
+          <tr><td>ARISE</td><td><span class="cx" aria-label="no">✕</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td title="separate scenario components">C</td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Loop: code checks or human" title="Loop: code checks or human"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 7 L7 1.5 A5.5 5.5 0 0 1 12.50 7.00 Z" fill="currentColor"/></svg></span></td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Benchmark: modular ADS" title="Benchmark: modular ADS"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 7 L7 1.5 A5.5 5.5 0 0 1 12.50 7.00 Z" fill="currentColor"/></svg></span></td></tr>
+          <tr><td>Chat2Scenic</td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td title="iterative generation">I</td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Loop: code checks or human" title="Loop: code checks or human"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 7 L7 1.5 A5.5 5.5 0 0 1 12.50 7.00 Z" fill="currentColor"/></svg></span></td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Benchmark: none" title="Benchmark: none"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></td></tr>
+          <tr><td>D-V2S</td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td><span class="cx" aria-label="no">✕</span></td><td title="full DSL">F</td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Loop: open" title="Loop: open"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></td><td style="color:var(--navy)"><span class="lv" role="img" aria-label="Benchmark: none" title="Benchmark: none"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></td></tr>
+          <tr class="ours"><td>Loop2Scenic (ours)</td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="ck" aria-label="yes">✓</span></td><td><span class="ck" aria-label="yes">✓</span></td><td title="iterative generation">I</td><td style="color:var(--ours)"><span class="lv" role="img" aria-label="Loop: direct VLM feedback" title="Loop: direct VLM feedback"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="7" cy="7" r="5.5" fill="currentColor"/></svg></span></td><td style="color:var(--ours)"><span class="lv" role="img" aria-label="Benchmark: plus reactive traffic" title="Benchmark: plus reactive traffic"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="7" cy="7" r="5.5" fill="currentColor"/></svg></span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="tnote">UI: user interaction. Input: T text, I image/sketch, V video. RAG: T text, C code examples, S seed program, V video. G: F full DSL, C separate scenario components, I iterative generation. Loop: <span class="lv" role="img" aria-label="open" title="open"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span> open, <span class="lv" role="img" aria-label="code checks or human" title="code checks or human"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 7 L7 1.5 A5.5 5.5 0 0 1 12.50 7.00 Z" fill="currentColor"/></svg></span> code checks/human, <span class="lv" role="img" aria-label="indirect visual feedback" title="indirect visual feedback"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 7 L7 1.5 A5.5 5.5 0 0 1 7.00 12.50 Z" fill="currentColor"/></svg></span> indirect visual feedback, <span class="lv" role="img" aria-label="direct VLM feedback" title="direct VLM feedback"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="7" cy="7" r="5.5" fill="currentColor"/></svg></span> direct VLM feedback. Bench.: <span class="lv" role="img" aria-label="none" title="none"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span> none, <span class="lv" role="img" aria-label="modular ADS" title="modular ADS"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 7 L7 1.5 A5.5 5.5 0 0 1 12.50 7.00 Z" fill="currentColor"/></svg></span> modular ADS, <span class="lv" role="img" aria-label="plus end-to-end models" title="plus end-to-end models"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 7 L7 1.5 A5.5 5.5 0 0 1 7.00 12.50 Z" fill="currentColor"/></svg></span> plus end-to-end (E2E) models, <span class="lv" role="img" aria-label="plus reactive traffic" title="plus reactive traffic"><svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="7" cy="7" r="5.5" fill="currentColor"/></svg></span> plus reactive traffic.</p>
+    </div>
+<!-- /R3:sota -->
     <details class="abs rv"><summary>Read the abstract</summary>
       <p>Scenario-based testing of automated driving systems must cover safety-critical corner cases, which are difficult to collect on real roads and laborious to script in simulation. Existing methods use language models to generate programs in Scenic, a human- and machine-readable domain-specific language for representing driving scenarios. However, generating diverse, executable scenarios that faithfully reflect the user's query remains challenging. We present Loop2Scenic, a self-refining agentic framework for multimodal driving scenario generation with closed-loop visual feedback, uniquely combining text, image, and video inputs with retrieval-augmented generation. Given a text, image, or video query, it retrieves a Scenic program as a seed and executes it in CARLA. A vision-language model (VLM) critic evaluates rendered views and actor trajectories against query-derived criteria, guiding program acceptance, targeted repair, or regeneration. Further, we introduce a multimodal benchmark of 250 queries across five input modalities with human-written criteria for evaluating whether generated scenarios match their queries. On this benchmark, five-round Loop2Scenic achieves a compilation success rate (CSR) of 100% and framework accuracy (FA) of 80.2%, outperforming four state-of-the-art methods using the same underlying model. The strongest baseline achieves 65.2% CSR and 54.5% FA. Mean scenario quality rises from 70.5% at zero rounds to 79.0% at three and 80.2% at five. Further, Loop2Scenic achieves observed mean SafeBench scores 2.7–14.1% lower than the four baselines on matched queries, averaged over three reinforcement learning (RL) policies, indicating more critical scenarios. We further evaluate driving systems on the generated scenarios, extending Scenic-based closed-loop testing from modular systems to vision-language-action (VLA) driving stacks and from non-reactive to reactive traffic.</p>
     </details>
@@ -382,7 +535,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:13.5px;border-top:1px so
     <p class="lead rv">One generated scenario per input modality: the benchmark query on the left, and the five-round Loop2Scenic scenario executed in CARLA on the right, in first-person and bird's-eye views.</p>
     <div class="tabs" role="tablist" aria-label="Input modality" id="tabs"></div>
     <div id="panels"></div>
-    <p class="note rv">Bird's-eye legend: green = ego vehicle, yellow = adversarial actors, orange = props, dots = traffic lights. The clips are re-runs of each final five-round program in CARLA; scores are the VLM judge's scenario quality for that program. Both views play at 1.5× speed.</p>
+    <p class="note rv">Bird's-eye legend: green = ego vehicle, yellow = adversarial actors, orange = props, dots = traffic lights. The clips are re-runs of each final five-round program in CARLA, cut once the scenario has played out; scores are the VLM judge's scenario quality for that program. Both views play at 1.5× speed.</p>
   </div>
 </section>
 
@@ -408,25 +561,31 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:13.5px;border-top:1px so
         <div class="bar"><span class="nm">Chat2Scenic</span><span class="tr"><span class="fl" style="--w:54.5%"></span></span><span class="val">54.5</span></div>
         <div class="bar ours"><span class="nm">Loop2Scenic</span><span class="tr"><span class="fl" style="--w:80.2%"></span></span><span class="val">80.2</span></div>
       </div>
-      <details class="tv"><summary>Show as table (generation comparison and ablations)</summary>
-        <div class="tscroll"><table class="data">
-          <thead><tr><th>Method</th><th>GSR (%)</th><th>CSR (%)</th><th>SQ (%)</th><th>FA (%)</th></tr></thead>
-          <tbody>
-            <tr><td>ChatScene</td><td>87.6</td><td>29.2</td><td>76.6</td><td>22.4</td></tr>
-            <tr><td>ScenicNL</td><td>100.0</td><td>29.6</td><td>78.1</td><td>23.1</td></tr>
-            <tr><td>NL2Scenic</td><td>97.2</td><td>26.4</td><td>90.6</td><td>23.9</td></tr>
-            <tr><td>Chat2Scenic</td><td>100.0</td><td>65.2</td><td>83.6</td><td>54.5</td></tr>
-            <tr><td>Loop2Scenic (without retrieval and loop)</td><td>100.0</td><td>60.8</td><td>83.0</td><td>50.5</td></tr>
-            <tr><td>Loop2Scenic (without loop, 0 rounds)</td><td>100.0</td><td>100.0</td><td>70.5</td><td>70.5</td></tr>
-            <tr><td>Loop2Scenic (1 round)</td><td>100.0</td><td>100.0</td><td>75.7</td><td>75.7</td></tr>
-            <tr><td>Loop2Scenic (3 rounds)</td><td>100.0</td><td>100.0</td><td>79.0</td><td>79.0</td></tr>
-            <tr class="ours"><td>Loop2Scenic (5 rounds)</td><td>100.0</td><td>100.0</td><td>80.2</td><td>80.2</td></tr>
-          </tbody>
-        </table></div>
-        <p class="note">GSR: generation success rate. SQ is computed on each method's executed outputs.</p>
-      </details>
     </div>
 
+<!-- R3:t2 -->
+    <div class="card chart-card rv" id="t2Card">
+      <h3>Scenic generation comparison and ablations</h3>
+      <p class="sub">The paper's Table 2: success rates, cost, scenario alignment per layer, and framework accuracy on all 250 queries.</p>
+      <div class="tscroll"><table class="data full">
+        <thead><tr><th rowspan="2">Method</th><th rowspan="2">GSR (%)</th><th rowspan="2" class="hl">CSR (%)</th><th rowspan="2">RT (s)</th><th rowspan="2">Tokens</th><th class="grp" colspan="6">Scenario alignment (%)</th><th rowspan="2" class="hl">FA (%)</th></tr>
+        <tr><th>RD</th><th>TI</th><th>TM</th><th>DO</th><th>EN</th><th>SQ</th></tr></thead>
+        <tbody>
+          <tr><td>ChatScene<small class="cs">retrieval-assemble, components</small></td><td>87.6</td><td class="hl">29.2</td><td>839</td><td>24,871</td><td>90.2</td><td>75.0</td><td>87.5</td><td>58.6</td><td>86.7</td><td>76.6</td><td class="hl">22.4</td></tr>
+          <tr><td>ScenicNL<small class="cs">generation, full DSL</small></td><td>100.0</td><td class="hl">29.6</td><td>851</td><td>33,936</td><td>83.1</td><td>61.1</td><td>91.7</td><td>66.3</td><td>91.4</td><td>78.1</td><td class="hl">23.1</td></tr>
+          <tr><td>NL2Scenic<small class="cs">generation, full DSL</small></td><td>97.2</td><td class="hl">26.4</td><td>899</td><td>30,575</td><td>96.5</td><td>75.0</td><td>83.3</td><td>83.7</td><td>93.1</td><td>90.6</td><td class="hl">23.9</td></tr>
+          <tr><td>Chat2Scenic<small class="cs">generation, iterative components</small></td><td>100.0</td><td class="hl">65.2</td><td>1274</td><td>74,893</td><td>91.1</td><td>80.0</td><td>71.9</td><td>71.2</td><td>96.4</td><td>83.6</td><td class="hl">54.5</td></tr>
+          <tr class="sub"><td colspan="12">Loop2Scenic</td></tr>
+          <tr><td>without retrieval and loop</td><td>100.0</td><td class="hl">60.8</td><td>260</td><td>97,917</td><td>91.9</td><td>73.1</td><td>53.6</td><td>68.3</td><td>99.4</td><td>83.0</td><td class="hl">50.5</td></tr>
+          <tr><td>without loop, 0 rounds</td><td>100.0</td><td class="hl">100.0</td><td>533</td><td>73,119</td><td>86.0</td><td>79.1</td><td>40.0</td><td>44.7</td><td>96.3</td><td>70.5</td><td class="hl">70.5</td></tr>
+          <tr><td>1 round</td><td>100.0</td><td class="hl">100.0</td><td>619</td><td>121,799</td><td>87.2</td><td>70.9</td><td>62.5</td><td>55.1</td><td>98.3</td><td>75.7</td><td class="hl">75.7</td></tr>
+          <tr><td>3 rounds</td><td>100.0</td><td class="hl">100.0</td><td>862</td><td>204,417</td><td>88.0</td><td>73.3</td><td>65.0</td><td>62.2</td><td>98.3</td><td>79.0</td><td class="hl">79.0</td></tr>
+          <tr class="ours"><td>5 rounds</td><td>100.0</td><td class="hl">100.0</td><td>1085</td><td>279,516</td><td>88.8</td><td>75.6</td><td>80.0</td><td>63.6</td><td>98.8</td><td>80.2</td><td class="hl">80.2</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tnote">250 queries, Qwen3.8-Max. GSR/CSR: Generation/Compilation Success Rate. FA: Framework Accuracy. RT: Response Time. SQ: Scenario Quality. RD: Road Layout. TI: Traffic Infrastructure. TM: Temporary Modifications. DO: Dynamic Objects. EN: Environment. Rounds: refinement updates (default: five). Costs cover model calls per program. SQ is computed on each method's executed outputs.</p>
+    </div>
+<!-- /R3:t2 -->
     <div class="two">
       <div class="card chart-card rv line-chart" id="roundsChart">
         <h3>Refinement rounds</h3>
@@ -460,10 +619,113 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:13.5px;border-top:1px so
         <p class="sub">Observed mean overall score (OS), averaged over SAC, PPO and TD3, on each baseline's matched queries; lower OS means more safety-critical scenarios. Five-round Loop2Scenic achieves lower OS than all four baselines under each RL policy, with 2.7–14.1% lower policy-averaged OS.</p>
         <div class="dumb" id="dumb"></div>
         <div class="legend"><span><i style="background:var(--base)"></i>Baseline</span><span><i style="background:var(--ours)"></i>Loop2Scenic (5 rounds)</span></div>
-        <details class="tv"><summary>Show as table</summary>
-          <div class="tscroll"><table class="data"><thead><tr><th>Baseline</th><th>Matched queries</th><th>Baseline OS</th><th>Loop2Scenic OS</th></tr></thead>
-          <tbody><tr><td>ChatScene</td><td>73</td><td>0.804</td><td>0.695</td></tr><tr><td>ScenicNL</td><td>73</td><td>0.769</td><td>0.709</td></tr><tr><td>NL2Scenic</td><td>64</td><td>0.814</td><td>0.699</td></tr><tr><td>Chat2Scenic</td><td>162</td><td>0.754</td><td>0.734</td></tr></tbody></table></div>
-        </details>
+      </div>
+    </div>
+<!-- R3:t3 -->
+    <div class="card chart-card rv" id="t3Card">
+      <h3>Safety-criticality evaluation with SafeBench</h3>
+      <p class="sub">The paper's Table 3. Left: each method on its own available scenarios (N). Right: baseline / five-round Loop2Scenic OS on the same queries, per RL policy.</p>
+      <div class="tscroll"><table class="data full">
+        <thead><tr><th rowspan="2">Method</th><th rowspan="2" class="hl">N</th><th class="grp" colspan="4">Safety</th><th class="grp" colspan="3">Functionality</th><th class="grp" colspan="3">Etiquette</th><th rowspan="2" class="hl">OS ↓</th><th class="grp" colspan="4">vs. Loop2Scenic (same queries, 5 rounds)*</th></tr>
+        <tr><th>CR ↑</th><th>RR ↑</th><th>SS ↑</th><th>OR ↑</th><th>RF ↓</th><th>Comp ↓</th><th>TS ↑</th><th>ACC ↑</th><th>YV ↑</th><th>LI ↑</th><th>SAC ↓</th><th>PPO ↓</th><th>TD3 ↓</th><th>OS ↓</th></tr></thead>
+        <tbody>
+          <tr><td>ChatScene</td><td class="hl">73</td><td>0.290</td><td>0.062</td><td>0.062</td><td>0.020</td><td>0.894</td><td>0.619</td><td>0.079</td><td>0.297</td><td>0.194</td><td>0.053</td><td class="hl">0.804</td><td class="pp"><small>0.767</small><b>0.646</b></td><td class="pp"><small>0.832</small><b>0.684</b></td><td class="pp"><small>0.812</small><b>0.756</b></td><td class="pp"><small>0.804</small><b>0.695</b></td></tr>
+          <tr><td>ScenicNL</td><td class="hl">73</td><td>0.329</td><td>0.167</td><td>0.014</td><td>0.022</td><td>0.830</td><td>0.496</td><td>0.064</td><td>0.323</td><td>0.196</td><td>0.082</td><td class="hl">0.769</td><td class="pp"><small>0.711</small><b>0.631</b></td><td class="pp"><small>0.799</small><b>0.705</b></td><td class="pp"><small>0.796</small><b>0.792</b></td><td class="pp"><small>0.769</small><b>0.709</b></td></tr>
+          <tr><td>NL2Scenic</td><td class="hl">64</td><td>0.247</td><td>0.148</td><td>0.049</td><td>0.021</td><td>0.857</td><td>0.688</td><td>0.121</td><td>0.297</td><td>0.281</td><td>0.090</td><td class="hl">0.814</td><td class="pp"><small>0.755</small><b>0.624</b></td><td class="pp"><small>0.850</small><b>0.681</b></td><td class="pp"><small>0.837</small><b>0.793</b></td><td class="pp"><small>0.814</small><b>0.699</b></td></tr>
+          <tr><td>Chat2Scenic</td><td class="hl">162</td><td>0.325</td><td>0.299</td><td>0.069</td><td>0.012</td><td>0.819</td><td>0.559</td><td>0.087</td><td>0.307</td><td>0.220</td><td>0.080</td><td class="hl">0.754</td><td class="pp"><small>0.710</small><b>0.681</b></td><td class="pp"><small>0.769</small><b>0.739</b></td><td class="pp"><small>0.784</small><b>0.782</b></td><td class="pp"><small>0.754</small><b>0.734</b></td></tr>
+          <tr><td>Loop2Scenic (3 rounds)</td><td class="hl">250</td><td>0.357</td><td>0.317</td><td>0.063</td><td>0.015</td><td>0.814</td><td>0.566</td><td>0.087</td><td>0.322</td><td>0.203</td><td>0.109</td><td class="hl">0.737</td><td>0.679</td><td>0.733</td><td>0.799</td><td>0.737</td></tr>
+          <tr class="ours"><td>Loop2Scenic (5 rounds)</td><td class="hl">250</td><td>0.373</td><td>0.331</td><td>0.066</td><td>0.017</td><td>0.814</td><td>0.536</td><td>0.085</td><td>0.326</td><td>0.198</td><td>0.104</td><td class="hl">0.725</td><td>0.667</td><td>0.711</td><td>0.798</td><td>0.725</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tnote">N: available scenarios. CR: Collision Rate. RR: Red-Light-Running. SS: Stop-Sign-Running. OR: Out-of-Road Distance. RF: Route-Following Stability. Comp: Route Completion. TS: Time. ACC: Acceleration. YV: Yaw Velocity. LI: Lane Invasion. OS: Overall Score. Mean over SAC, PPO, and TD3 after tuning against SAC. Arrows indicate greater scenario criticality. *Baseline rows report baseline OS (top) and Loop2Scenic OS (bold) on the baseline's N queries. Loop2Scenic rows report OS on all 250 queries.</p>
+    </div>
+<!-- /R3:t3 -->
+  </div>
+</section>
+
+
+<!-- ================= RESULTS IN DEPTH (appendix results) ================= -->
+<section class="scene sec" id="more-results" style="padding-top:24px;background:#fff" data-scene="more-results">
+  <div class="wrap">
+    <div class="eyebrow rv">Results in depth</div>
+    <h2 class="mask"><span>Where the gains come from</span></h2>
+    <p class="lead rv">Further analyses from the appendix: per-modality results, coverage at fixed quality, ablations of seed retrieval and the critic, alternative backbones, retrieval, criticality across scene sets, execution failures, and the validation of the VLM judge.</p>
+    <div class="tabs" role="tablist" aria-label="Analysis" id="xtabs">
+      <button class="tab" type="button" role="tab" id="xt-mod" aria-controls="xp-mod" aria-selected="true">Per modality</button>
+      <button class="tab" type="button" role="tab" id="xt-cov" aria-controls="xp-cov" aria-selected="false">Quality thresholds</button>
+      <button class="tab" type="button" role="tab" id="xt-lad" aria-controls="xp-lad" aria-selected="false">Retrieval &amp; visual loop</button>
+      <button class="tab" type="button" role="tab" id="xt-cri" aria-controls="xp-cri" aria-selected="false">Critic controls</button>
+      <button class="tab" type="button" role="tab" id="xt-bb" aria-controls="xp-bb" aria-selected="false">Backbones</button>
+      <button class="tab" type="button" role="tab" id="xt-ret" aria-controls="xp-ret" aria-selected="false">Retrieval encoders</button>
+      <button class="tab" type="button" role="tab" id="xt-set" aria-controls="xp-set" aria-selected="false">Scene sets</button>
+      <button class="tab" type="button" role="tab" id="xt-fail" aria-controls="xp-fail" aria-selected="false">Execution failures</button>
+      <button class="tab" type="button" role="tab" id="xt-jud" aria-controls="xp-jud" aria-selected="false">VLM judge</button>
+    </div>
+    <div class="card chart-card rv">
+      <div class="xpanel on" id="xp-mod" role="tabpanel" aria-labelledby="xt-mod">
+        <h3>Framework accuracy by input modality</h3>
+        <p class="sub">FA (%) of each method on the 50 queries of each modality; Loop2Scenic at five rounds achieves the highest FA in every modality.</p>
+        <div class="tscroll" id="modTable"></div>
+      </div>
+      <div class="xpanel" id="xp-cov" role="tabpanel" aria-labelledby="xt-cov">
+        <h3>Executable coverage at fixed scenario quality</h3>
+        <p class="sub">Percentage of all 250 queries whose output executes and reaches judge SQ ≥ the threshold. At five rounds, 60.4% of queries reach SQ ≥ 0.8, against 15.2–45.2% for the baselines.</p>
+        <div class="lc" id="covChart"></div>
+      </div>
+      <div class="xpanel" id="xp-lad" role="tabpanel" aria-labelledby="xt-lad">
+        <h3>Seed retrieval and the visual loop</h3>
+        <p class="sub">FA (%) on all 250 queries as components are added. Labels give the paired gain with its 95% confidence interval.</p>
+        <div class="hb" id="ladder"></div>
+        <p class="xnote">With a fixed random subset of 50 seeds instead of 200, three rounds still return executable programs for all queries (78.4 vs. 79.0 FA, Δ = −0.6, 95% CI [−2.5, 1.3]).</p>
+      </div>
+      <div class="xpanel" id="xp-cri" role="tabpanel" aria-labelledby="xt-cri">
+        <h3>Critic controls</h3>
+        <p class="sub">On 125 queries, critic-guided refinement against controls that remove or replace the critic.</p>
+        <div class="two" style="gap:28px">
+          <div><div class="h" style="font-weight:600;margin-bottom:10px">FA (%), higher is better</div><div class="hb" id="criFA"></div></div>
+          <div><div class="h" style="font-weight:600;margin-bottom:10px">Flagged layers that regress (%), lower is better</div><div class="hb" id="criDown"></div></div>
+        </div>
+      </div>
+      <div class="xpanel" id="xp-bb" role="tabpanel" aria-labelledby="xt-bb">
+        <h3>Alternative model backbones</h3>
+        <p class="sub">FA (%) on all 250 queries with the same framework and five rounds; every backbone reaches 100% CSR.</p>
+        <div class="hb" id="bbChart"></div>
+        <p class="xnote">Qwen3.8-Flash FA is available-case, using 249 judged outputs.</p>
+      </div>
+      <div class="xpanel" id="xp-ret" role="tabpanel" aria-labelledby="xt-ret">
+        <h3>Retrieval encoders by query modality</h3>
+        <p class="sub">HIT@1 (%) for retrieving the matching scenario from the database. Native multimodal encoders index text and video jointly; text-only encoders see video through a caption bridge.</p>
+        <div class="tscroll" id="retHeat"></div>
+        <div class="legend2"><span>0</span><span class="ramp" style="background:linear-gradient(90deg,#eef4fb,#1D5FAD)"></span><span>100</span><span style="margin-left:14px"><span class="box"></span>deployed setting</span></div>
+      </div>
+<!-- R3:xp-set -->
+      <div class="xpanel" id="xp-set" role="tabpanel" aria-labelledby="xt-set">
+        <h3>Criticality across scene sets</h3>
+        <p class="sub">ΔOS = Loop2Scenic − baseline on the same queries, averaged over the shared policies, with its 95% paired query-bootstrap interval. Negative values indicate more safety-critical Loop2Scenic scenarios. Set 1 uses the Table 3 scenes. Sets 2–3 sample fresh scenes from the same tuned ranges.</p>
+        <div class="tscroll"><table class="cis">
+          <thead><tr><th>Baseline</th><th>Set 1</th><th>Set 2</th><th>Set 3</th><th>Mean 2–3</th></tr></thead>
+          <tbody><tr><th scope="row">ChatScene</th><td><span class="c sig" style="background:rgb(41, 104, 177);color:#fff" title="ChatScene: ΔOS −.113, 95% interval [−.178, −.045]"><b>−.113</b>[−.178, −.045]</span></td><td><span class="c sig" style="background:rgb(109, 150, 200);color:#fff" title="ChatScene: ΔOS −.075, 95% interval [−.134, −.016]"><b>−.075</b>[−.134, −.016]</span></td><td><span class="c sig" style="background:rgb(107, 149, 199);color:#fff" title="ChatScene: ΔOS −.076, 95% interval [−.133, −.020]"><b>−.076</b>[−.133, −.020]</span></td><td><span class="c sig" style="background:rgb(109, 150, 200);color:#fff" title="ChatScene: ΔOS −.075, 95% interval [−.132, −.020]"><b>−.075</b>[−.132, −.020]</span></td></tr><tr><th scope="row">ScenicNL</th><td><span class="c" style="background:rgb(137, 170, 210);color:#16202b" title="ScenicNL: ΔOS −.059, 95% interval [−.120, .004]"><b>−.059</b>[−.120, .004]</span></td><td><span class="c sig" style="background:rgb(125, 162, 205);color:#16202b" title="ScenicNL: ΔOS −.066, 95% interval [−.120, −.013]"><b>−.066</b>[−.120, −.013]</span></td><td><span class="c sig" style="background:rgb(139, 171, 210);color:#16202b" title="ScenicNL: ΔOS −.058, 95% interval [−.110, −.006]"><b>−.058</b>[−.110, −.006]</span></td><td><span class="c sig" style="background:rgb(134, 168, 208);color:#16202b" title="ScenicNL: ΔOS −.061, 95% interval [−.113, −.010]"><b>−.061</b>[−.113, −.010]</span></td></tr><tr><th scope="row">NL2Scenic</th><td><span class="c sig" style="background:rgb(38, 101, 176);color:#fff" title="NL2Scenic: ΔOS −.115, 95% interval [−.173, −.057]"><b>−.115</b>[−.173, −.057]</span></td><td><span class="c sig" style="background:rgb(89, 137, 193);color:#fff" title="NL2Scenic: ΔOS −.086, 95% interval [−.147, −.027]"><b>−.086</b>[−.147, −.027]</span></td><td><span class="c sig" style="background:rgb(95, 141, 195);color:#fff" title="NL2Scenic: ΔOS −.083, 95% interval [−.143, −.024]"><b>−.083</b>[−.143, −.024]</span></td><td><span class="c sig" style="background:rgb(91, 138, 194);color:#fff" title="NL2Scenic: ΔOS −.085, 95% interval [−.144, −.027]"><b>−.085</b>[−.144, −.027]</span></td></tr><tr><th scope="row">Chat2Scenic</th><td><span class="c" style="background:rgb(206, 218, 233);color:#16202b" title="Chat2Scenic: ΔOS −.020, 95% interval [−.061, .022]"><b>−.020</b>[−.061, .022]</span></td><td><span class="c" style="background:rgb(189, 206, 227);color:#16202b" title="Chat2Scenic: ΔOS −.030, 95% interval [−.067, .006]"><b>−.030</b>[−.067, .006]</span></td><td><span class="c" style="background:rgb(192, 208, 228);color:#16202b" title="Chat2Scenic: ΔOS −.028, 95% interval [−.066, .009]"><b>−.028</b>[−.066, .009]</span></td><td><span class="c" style="background:rgb(191, 207, 228);color:#16202b" title="Chat2Scenic: ΔOS −.029, 95% interval [−.065, .007]"><b>−.029</b>[−.065, .007]</span></td></tr></tbody></table></div>
+        <div class="legend2"><span>−0.12</span><span class="ramp" style="background:linear-gradient(90deg,#1D5FAD,#f2f3f5,#C2562F)"></span><span>+0.12</span><span style="margin-left:14px"><span class="box"></span>95% interval excludes zero</span></div>
+        <p class="takeaway">In all three scene sets and their mean, Loop2Scenic has lower observed OS than every baseline on matched queries: all 16 ΔOS point estimates are negative. Matched-query gaps are supported against ChatScene and NL2Scenic in all three sets and against ScenicNL in sets 2 and 3 and their mean.</p>
+      </div>
+      <div class="xpanel" id="xp-fail" role="tabpanel" aria-labelledby="xt-fail">
+        <h3>Why baseline programs fail to execute</h3>
+        <p class="sub">Of 250 queries per method: programs generated, programs that execute (route and videos), and the causes of the remaining failures. Executed / 250 is each method's CSR in Table 2.</p>
+        <div class="hb" id="failBars"></div>
+        <div class="tscroll" style="margin-top:14px"><table class="data full">
+          <thead><tr><th>Outcome</th><th>ChatScene</th><th>ScenicNL</th><th>NL2Scenic</th><th>Chat2Scenic</th><th class="hl">Loop2Scenic</th></tr></thead>
+          <tbody><tr class="sub2"><td>Program generated</td><td>219</td><td>250</td><td>243</td><td>250</td><td class="hl">250</td></tr><tr class="sub2"><td>Executed (route + videos)</td><td>73</td><td>74</td><td>66</td><td>163</td><td class="hl">250</td></tr><tr class="sub2"><td>Not executed</td><td>146</td><td>176</td><td>177</td><td>87</td><td class="hl">0</td></tr><tr><td>No valid scene</td><td>95</td><td>51</td><td>46</td><td>22</td><td class="hl">0</td></tr><tr><td>Invalid Scenic usage / type error</td><td>–</td><td>39</td><td>40</td><td>33</td><td class="hl">0</td></tr><tr><td>Random value in control flow</td><td>–</td><td>19</td><td>34</td><td>10</td><td class="hl">0</td></tr><tr><td>Non-existent API</td><td>21</td><td>14</td><td>23</td><td>8</td><td class="hl">0</td></tr><tr><td>Empty sampling domain</td><td>20</td><td>11</td><td>15</td><td>7</td><td class="hl">0</td></tr><tr><td>Syntax / parse error</td><td>3</td><td>33</td><td>15</td><td>3</td><td class="hl">0</td></tr><tr><td>Undefined variable</td><td>6</td><td>1</td><td>4</td><td>1</td><td class="hl">0</td></tr><tr><td>Ego never moved</td><td>–</td><td>6</td><td>0</td><td>3</td><td class="hl">0</td></tr><tr><td>Simulator hang or crash</td><td>1</td><td>2</td><td>0</td><td>0</td><td class="hl">0</td></tr></tbody></table></div>
+        <p class="tnote">For each program, the first failing execution stage is recorded. Missing programs are model-API timeouts, and dashes mark categories not recorded for ChatScene.</p>
+      </div>
+<!-- /R3:xp-set -->
+      <div class="xpanel" id="xp-jud" role="tabpanel" aria-labelledby="xt-jud">
+        <h3>Validation of the VLM judge</h3>
+        <p class="sub">Agreement between the VLM judge and human scores (Krippendorff's α; α ≥ 0.8 indicates reliable agreement).</p>
+        <div class="tiles" id="judgeTiles"></div>
+        <div class="jgrid">
+          <figure class="fig" style="padding:0"><img src="assets/fig/vlm_judge_agreement.webp" width="990" height="975" loading="lazy" alt="Scatter plot of VLM judge versus human scenario quality on 254 scored outputs; Krippendorff's alpha 0.815, Spearman rho 0.789, MAE 0.047."><figcaption>VLM judge versus human SQ on 254 scored outputs.</figcaption></figure>
+          <div><div class="h" style="font-weight:600;margin-bottom:10px">Mean SQ, human vs. judge</div><div class="tscroll" id="judgeMeans"></div></div>
+        </div>
       </div>
     </div>
   </div>
@@ -475,27 +737,40 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:13.5px;border-top:1px so
     <div class="eyebrow rv">Closed-loop testing</div>
     <h2 class="mask"><span>Stress-testing VLA stacks and RL policies</span></h2>
     <p class="lead rv">After SafeBench adversarial tuning, the 250 generated scenarios are used for closed-loop testing under non-reactive and reactive traffic. Increasing refinement from three to five rounds lowers the driving score (DS) by 1.9–5.1 points and the success rate (SR) by 0.2–6.0 percentage points across all driving stacks.</p>
-    <div class="cl-grid" style="margin-top:26px">
+    <div class="cl-grid one" style="margin-top:26px">
       <figure class="card fig rv">
         <img src="assets/fig/vla_combined_rx.webp" width="2275" height="1147" loading="lazy" alt="SimLingo, ORION and OpenDriveVLA driving in a scenario generated from an image-only query, under non-reactive (top) and reactive traffic (bottom).">
         <figcaption>VLA evaluation in a scenario generated from an image-only query: non-reactive (top) and reactive traffic (bottom).</figcaption>
       </figure>
-      <div class="card chart-card rv" style="margin:0">
-        <h3>Driving score at three / five rounds</h3>
-        <p class="sub">Lower DS on five-round scenarios indicates a stronger stress test.</p>
-        <div class="tscroll"><table class="data">
-          <thead><tr><th>Policy</th><th>Non-reactive</th><th>Reactive</th></tr></thead>
-          <tbody>
-            <tr><td>SimLingo (VLA)</td><td class="pair">43.6 / <b>39.6</b></td><td class="pair">43.6 / <b>39.9</b></td></tr>
-            <tr><td>ORION (VLA)</td><td class="pair">50.1 / <b>48.2</b></td><td class="pair">51.3 / <b>49.2</b></td></tr>
-            <tr><td>OpenDriveVLA (VLA)</td><td class="pair">32.0 / <b>28.8</b></td><td class="pair">30.8 / <b>28.2</b></td></tr>
-            <tr><td>SAC (RL)</td><td class="pair">39.3 / <b>37.4</b></td><td class="pair">42.3 / <b>40.4</b></td></tr>
-            <tr><td>PPO (RL)</td><td class="pair">52.4 / <b>47.3</b></td><td class="pair">53.6 / <b>49.1</b></td></tr>
-            <tr><td>TD3 (RL)</td><td class="pair">46.2 / <b>43.3</b></td><td class="pair">49.3 / <b>45.6</b></td></tr>
-          </tbody>
-        </table></div>
-        <p class="note">DS: driving score (higher is better for the policy). Three rounds / <b style="color:var(--navy)">five rounds</b>.</p>
+    </div>
+<!-- R3:vla -->
+    <div style="margin-top:22px">
+      <div class="card chart-card rv" id="vlaCard" style="margin:0">
+        <h3>Driving performance at three and five rounds</h3>
+        <p class="sub">Lower values on five-round scenarios indicate a stronger stress test.</p>
+        <div class="two" style="gap:24px">
+        <div><div class="h" style="font-weight:600;margin-bottom:4px">Non-reactive traffic</div><div class="tscroll"><table class="data full">
+          <thead><tr><th>Policy</th><th class="hl">DS ↑</th><th>SR (%) ↑</th><th>Eff. ↑</th><th>Comf. ↑</th></tr></thead>
+          <tbody><tr class="sub"><td colspan="5">VLA driving stacks</td></tr><tr><td>SimLingo</td><td class="pair hl">43.6 / <b>39.6</b></td><td class="pair">26.6 / <b>23.6</b></td><td class="pair">236.8 / <b>231.9</b></td><td class="pair">37.8 / <b>41.6</b></td></tr><tr><td>ORION</td><td class="pair hl">50.1 / <b>48.2</b></td><td class="pair">20.6 / <b>19.6</b></td><td class="pair">134.0 / <b>132.2</b></td><td class="pair">10.1 / <b>9.9</b></td></tr><tr><td>OpenDriveVLA</td><td class="pair hl">32.0 / <b>28.8</b></td><td class="pair">9.4 / <b>7.6</b></td><td class="pair">230.1 / <b>227.3</b></td><td class="pair">3.9 / <b>4.7</b></td></tr><tr class="sub"><td colspan="5">State-input RL policies</td></tr><tr><td>SAC</td><td class="pair hl">39.3 / <b>37.4</b></td><td class="pair">16.8 / <b>14.4</b></td><td class="pair">236.5 / <b>237.6</b></td><td class="pair">41.8 / <b>42.8</b></td></tr><tr><td>PPO</td><td class="pair hl">52.4 / <b>47.3</b></td><td class="pair">23.8 / <b>17.8</b></td><td class="pair">193.1 / <b>193.5</b></td><td class="pair">27.4 / <b>27.4</b></td></tr><tr><td>TD3</td><td class="pair hl">46.2 / <b>43.3</b></td><td class="pair">15.8 / <b>13.8</b></td><td class="pair">163.0 / <b>149.9</b></td><td class="pair">38.2 / <b>39.0</b></td></tr></tbody></table></div></div>
+        <div><div class="h" style="font-weight:600;margin-bottom:4px">Reactive traffic</div><div class="tscroll"><table class="data full">
+          <thead><tr><th>Policy</th><th class="hl">DS ↑</th><th>SR (%) ↑</th><th>Eff. ↑</th><th>Comf. ↑</th></tr></thead>
+          <tbody><tr class="sub"><td colspan="5">VLA driving stacks</td></tr><tr><td>SimLingo</td><td class="pair hl">43.6 / <b>39.9</b></td><td class="pair">27.8 / <b>24.6</b></td><td class="pair">252.7 / <b>250.9</b></td><td class="pair">39.2 / <b>42.6</b></td></tr><tr><td>ORION</td><td class="pair hl">51.3 / <b>49.2</b></td><td class="pair">21.0 / <b>20.8</b></td><td class="pair">138.9 / <b>138.0</b></td><td class="pair">11.1 / <b>10.7</b></td></tr><tr><td>OpenDriveVLA</td><td class="pair hl">30.8 / <b>28.2</b></td><td class="pair">9.0 / <b>7.2</b></td><td class="pair">241.7 / <b>239.9</b></td><td class="pair">4.5 / <b>5.1</b></td></tr><tr class="sub"><td colspan="5">State-input RL policies</td></tr><tr><td>SAC</td><td class="pair hl">42.3 / <b>40.4</b></td><td class="pair">19.2 / <b>17.0</b></td><td class="pair">254.9 / <b>253.4</b></td><td class="pair">42.0 / <b>42.7</b></td></tr><tr><td>PPO</td><td class="pair hl">53.6 / <b>49.1</b></td><td class="pair">25.0 / <b>20.0</b></td><td class="pair">205.9 / <b>203.4</b></td><td class="pair">27.6 / <b>27.5</b></td></tr><tr><td>TD3</td><td class="pair hl">49.3 / <b>45.6</b></td><td class="pair">19.6 / <b>16.6</b></td><td class="pair">174.8 / <b>161.3</b></td><td class="pair">36.9 / <b>37.0</b></td></tr></tbody></table></div></div>
+        </div>
+        <p class="tnote">3 rounds / <b style="color:var(--navy)">5 rounds</b>. DS: Driving Score. SR: Success Rate. Eff.: Efficiency. Comf.: Comfort. Higher is better for the policy. The RL policies take state input.</p>
       </div>
+    </div>
+<!-- /R3:vla -->
+    <div class="card chart-card rv" style="margin-top:22px">
+      <h3>Closed-loop episodes</h3>
+      <p class="sub">The three VLA driving stacks in the same generated scenario, under non-reactive and reactive traffic (front-camera views, 2× speed).</p>
+      <div class="ex" id="dpick" role="group" aria-label="Scenario"><span class="exlab">Scenario</span></div>
+      <div id="dsets"></div>
+    </div>
+    <div class="card chart-card rv">
+      <h3>Matched driving-score differences against the baselines</h3>
+      <p class="sub">Loop2Scenic minus baseline driving score (DS) on the same queries, for each policy. Negative values mean more safety-critical Loop2Scenic scenarios. Loop2Scenic has lower observed DS in 19/24 non-reactive and 20/24 reactive comparisons; eight 95% intervals per traffic mode lie entirely below zero, and none lies entirely above zero.</p>
+      <div class="two" id="ddsHeat" style="gap:24px"></div>
+      <div class="legend2"><span>−30</span><span class="ramp" style="background:linear-gradient(90deg,#1D5FAD,#f2f3f5,#C2562F)"></span><span>+30</span><span style="margin-left:14px"><span class="box"></span>95% interval excludes zero</span></div>
     </div>
   </div>
 </section>
@@ -522,7 +797,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:13.5px;border-top:1px so
 
 </main>
 <footer>
-  <div class="wrap">Professorship of Autonomous Vehicle Systems, Technical University of Munich.</div>
+  <div class="wrap foot"><div class="logos plain"><img src="assets/logos/tum.png" alt="Technical University of Munich" width="307" height="160"><img src="assets/logos/avs.png" alt="Autonomous Vehicle Systems Lab, TUM" width="170" height="160"><img src="assets/logos/ucl.png" alt="University College London" width="570" height="160"></div><span>Professorship of Autonomous Vehicle Systems, Technical University of Munich · University College London</span></div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -532,43 +807,47 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:13.5px;border-top:1px so
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const coarse = window.matchMedia('(pointer: coarse)').matches;
 
-  /* ---------- showcase data (paper five-round outputs; scores from the VLM judge) ---------- */
-  const SHOW = [
-    {tab:"Text", slug:"text-only", sq:"100%",
-     text:"The ego car steers toward the right lane before veering back into its original path to perform an aborted lane change right. The adversarial car proceeds straight ahead in the adjacent right lane, acting as the lead object in this scenario."},
-    {tab:"Text + image", slug:"text-image", sq:"100%", img:"assets/input/text-image.webp", imgAlt:"Schematic: the blue ego car drives forward; a pink object ahead reverses toward it.",
-     text:"The blue ego car travels straight forward within its lane. It approaches a pink adversarial object directly ahead that is reversing backward toward it."},
-    {tab:"Image", slug:"image-only", sq:"100%", img:"assets/input/image-only.webp", imgAlt:"Bird's-eye CARLA image of two cars side by side approaching an intersection.", text:null},
-    {tab:"Text + video", slug:"text-video", sq:"96.7%", vid:"assets/input/text-video.mp4",
-     text:"The ego vehicle travels straight through an urban, multi-lane 4-way intersection under dark weather conditions while following a front vehicle that also passes straight ahead. As they navigate the junction, a complex mix of traffic occurs around them: an adversary vehicle on the left arm executes a left turn, while two vehicles on the right arm make maneuvers—one turning left and the other turning right."},
-    {tab:"Video", slug:"video-only", sq:"100%", vid:"assets/input/video-only.mp4", text:null}
-  ];
+  /* ---------- scenario gallery: paper five-round programs at 100% SQ per input modality, each checked against its query (scores: VLM judge) ---------- */
+  const SHOW = [{"tab": "Text", "key": "text-only", "ex": [{"slug": "text-only-aborted_lc_r_1", "id": "aborted_lc_r_1", "sq": "100%", "text": "The ego car steers toward the right lane before veering back into its original path to perform an aborted lane change right. The adversarial car proceeds straight ahead in the adjacent right lane, acting as the lead object in this scenario.", "img": null, "alt": null, "vid": null}, {"slug": "text-only-CARLA_Leaderboard_21", "id": "CARLA_Leaderboard_21", "sq": "100%", "text": "While performing a maneuver, the ego-vehicle encounters an obstacle in the road, either a pedestrian or a bicycle, and must perform an emergency brake or an avoidance maneuver.", "img": null, "alt": null, "vid": null}, {"slug": "text-only-CARLA_Leaderboard_20", "id": "CARLA_Leaderboard_20", "sq": "100%", "text": "The ego-vehicle encounters an pedestrian emerging from behind a parked vehicle and advancing into the lane. The ego-vehicle must brake or maneuver to avoid it.", "img": null, "alt": null, "vid": null}]}, {"tab": "Text + image", "key": "text-image", "ex": [{"slug": "text-image-approach_reversing-cut", "id": "approach_reversing", "sq": "100%", "text": "The blue ego car travels straight forward within its lane. It approaches a pink adversarial object directly ahead that is reversing backward toward it.", "img": "assets/input/text-image-approach_reversing.webp", "alt": "Schematic: the blue ego car drives forward; a pink object ahead reverses toward it.", "vid": null}, {"slug": "text-image-cut_through_r", "id": "cut_through_r", "sq": "100%", "text": "The blue ego car travels straight forward within the middle lane. The pink adversarial car executes a \"cut through from right\" by crossing directly in front of the ego car's path from the right lane to the left lane.", "img": "assets/input/text-image-cut_through_r.webp", "alt": "Schematic: a pink car cuts from the right lane across the blue ego car's path to the left lane.", "vid": null}, {"slug": "text-image-exit_parallel_reversing_left", "id": "exit_parallel_reversing_left", "sq": "100%", "text": "The blue ego car travels straight forward within the lower lane. Directly ahead, the pink adversarial car executes an \"object exiting parallel reversing to the left\" maneuver by backing up and curving toward the left lane.", "img": "assets/input/text-image-exit_parallel_reversing_left.webp", "alt": "Schematic: a pink car ahead backs up and curves toward the left lane.", "vid": null}]}, {"tab": "Image", "key": "image-only", "ex": [{"slug": "image-only-pass_straight_with_obj_from_left_turning_left", "id": "pass_straight_with_obj_from_left_turning_left", "sq": "100%", "text": null, "img": "assets/input/image-only-pass_straight_with_obj_from_left_turning_left.webp", "alt": "Schematic: a pink car from the left turns into the intersection ahead of the blue ego car.", "vid": null}, {"slug": "image-only-pass_straight_with_oncoming_obj_turning_left", "id": "pass_straight_with_oncoming_obj_turning_left", "sq": "100%", "text": null, "img": "assets/input/image-only-pass_straight_with_oncoming_obj_turning_left.webp", "alt": "Schematic: an oncoming pink car turns left across the blue ego car's straight path at an intersection.", "vid": null}, {"slug": "image-only-cicap_turn_right_parked", "id": "C-ICAP_Daytime - turning right and encountering an illegally parked vehicle", "sq": "100%", "text": null, "img": "assets/input/image-only-cicap_turn_right_parked.webp", "alt": "Schematic: the green ego car turns right at an intersection toward two cars parked illegally just past the crosswalk.", "vid": null}]}, {"tab": "Text + video", "key": "text-video", "ex": [{"slug": "text-video-CMRb_50kph", "id": "CMRb_50kph", "sq": "100%", "text": "A collision in which a vehicle travels forwards towards a motorcyclist that is travelling at constant speed and then decelerates, and the frontal structure of the vehicle strikes the rear of the motorcycle.", "img": null, "alt": null, "vid": "assets/input/text-video-CMRb_50kph.mp4"}, {"slug": "text-video-CBLA_50_50kph", "id": "CBLA_50_50kph", "sq": "100%", "text": "A collision in which a vehicle travels forwards towards a bicyclist cycling in the same direction in front of the vehicle where the vehicle would strike the cyclist when no braking action is applied or an evasive steering action is initiated after an FCW.", "img": null, "alt": null, "vid": "assets/input/text-video-CBLA_50_50kph.mp4"}, {"slug": "text-video-CPNA_25_50kph", "id": "CPNA_25_50kph", "sq": "100%", "text": "A collision in which a vehicle travels forwards towards an adult pedestrian crossing its path walking from the nearside and the frontal structure of the vehicle strikes the pedestrian when no braking action is applied.", "img": null, "alt": null, "vid": "assets/input/text-video-CPNA_25_50kph.mp4"}]}, {"tab": "Video", "key": "video-only", "ex": [{"slug": "video-only-InterDrive_r19_town05_ins_sr", "id": "InterDrive_r19_town05_ins_sr", "sq": "100%", "text": null, "img": null, "alt": null, "vid": "assets/input/video-only-InterDrive_r19_town05_ins_sr.mp4"}, {"slug": "video-only-in_lane_following", "id": "in_lane_following", "sq": "100%", "text": null, "img": null, "alt": null, "vid": "assets/input/video-only-in_lane_following.mp4"}]}];
   const tabs = document.getElementById('tabs'), panels = document.getElementById('panels');
-  SHOW.forEach((s,i)=>{
-    const b = document.createElement('button');
-    b.className='tab'; b.type='button'; b.role='tab'; b.id='tab-'+s.slug; b.textContent=s.tab;
-    b.setAttribute('aria-selected', i===0?'true':'false'); b.setAttribute('aria-controls','panel-'+s.slug);
-    tabs.appendChild(b);
-    const p = document.createElement('div');
-    p.className='panel'+(i===0?' on':''); p.id='panel-'+s.slug; p.setAttribute('role','tabpanel'); p.setAttribute('aria-labelledby','tab-'+s.slug);
-    let q = '<div class="card qbox"><div class="lab">Query · '+s.tab+'</div>';
-    if (s.text) q += '<p class="qtext">'+s.text+'</p>';
-    if (s.img) q += '<img src="'+s.img+'" alt="'+s.imgAlt+'" loading="lazy">';
-    if (s.vid) q += '<video class="lazyv" muted loop playsinline preload="none" poster="'+s.vid.replace('.mp4','.jpg')+'" aria-label="Input video"><source data-src="'+s.vid+'" type="video/mp4"></video>';
-    if (!s.text) q += '<p class="note" style="margin-top:12px">No text: the scenario is generated from the '+(s.img?'image':'video')+' alone.</p>';
+  const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  function exampleHTML(g, e){
+    let q = '<div class="card qbox"><div class="lab">Query · '+g.tab+'</div>';
+    if (e.text) q += '<p class="qtext">'+esc(e.text)+'</p>';
+    if (e.img) q += '<img src="'+e.img+'" alt="'+esc(e.alt||'Input image')+'" loading="lazy">';
+    if (e.vid) q += '<video class="lazyv" muted loop playsinline preload="none" poster="'+e.vid.replace('.mp4','.jpg')+'" aria-label="Input video"><source data-src="'+e.vid+'" type="video/mp4"></video>';
+    if (!e.text) q += '<p class="note" style="margin-top:12px">No text: the scenario is generated from the '+(e.img?'image':'video')+' alone.</p>';
     q += '</div>';
     const o = '<div class="card obox"><div class="lab">Generated scenario · CARLA</div><div class="views">'+
-      '<figure><video class="lazyv" muted loop playsinline preload="none" poster="assets/video/'+s.slug+'_fpv.jpg" aria-label="First-person view of the generated scenario"><source data-src="assets/video/'+s.slug+'_fpv.mp4" type="video/mp4"></video><figcaption>First-person view</figcaption></figure>'+
-      '<figure class="bev"><video class="lazyv" muted loop playsinline preload="none" poster="assets/video/'+s.slug+'_bev2d.jpg" aria-label="Bird\'s-eye view of the generated scenario"><source data-src="assets/video/'+s.slug+'_bev2d.mp4" type="video/mp4"></video><figcaption>Bird\'s-eye view</figcaption></figure>'+
-      '</div><div class="score">Scenario quality of this program (VLM judge): <b>'+s.sq+'</b></div></div>';
-    p.innerHTML = q + o; panels.appendChild(p);
+      '<figure><video class="lazyv" muted loop playsinline preload="none" poster="assets/video/'+e.slug+'_fpv.jpg" aria-label="First-person view of the generated scenario"><source data-src="assets/video/'+e.slug+'_fpv.mp4" type="video/mp4"></video><figcaption>First-person view</figcaption></figure>'+
+      '<figure class="bev"><video class="lazyv" muted loop playsinline preload="none" poster="assets/video/'+e.slug+'_bev2d.jpg" aria-label="Bird\'s-eye view of the generated scenario"><source data-src="assets/video/'+e.slug+'_bev2d.mp4" type="video/mp4"></video><figcaption>Bird\'s-eye view</figcaption></figure>'+
+      '</div><div class="score">Scenario quality of this program (VLM judge): <b>'+e.sq+'</b></div></div>';
+    return q + o;
+  }
+  function showExample(p, g, k){
+    p.querySelectorAll('.ex button').forEach((b,i)=>b.setAttribute('aria-pressed', i===k?'true':'false'));
+    const body = p.querySelector('.body'); body.querySelectorAll('video').forEach(v=>v.pause());
+    body.innerHTML = exampleHTML(g, g.ex[k]);
+    body.querySelectorAll('video.lazyv').forEach(v=>{ vio.observe(v); if (p.classList.contains('on')) { load(v); playV(v); } });
+  }
+  SHOW.forEach((g,i)=>{
+    const b = document.createElement('button');
+    b.className='tab'; b.type='button'; b.setAttribute('role','tab'); b.id='tab-'+g.key; b.textContent=g.tab;
+    b.setAttribute('aria-selected', i===0?'true':'false'); b.setAttribute('aria-controls','panel-'+g.key);
+    tabs.appendChild(b);
+    const p = document.createElement('div');
+    p.className='panel'+(i===0?' on':''); p.id='panel-'+g.key; p.setAttribute('role','tabpanel'); p.setAttribute('aria-labelledby','tab-'+g.key);
+    p.innerHTML = '<div class="ex" role="group" aria-label="Examples"><span class="exlab">Example</span>'+g.ex.map((e,k)=>'<button type="button" aria-pressed="'+(k===0)+'">'+(k+1)+'</button>').join('')+'</div><div class="body"></div>';
+    panels.appendChild(p);
+    p.querySelectorAll('.ex button').forEach((btn,k)=>btn.addEventListener('click',()=>showExample(p,g,k)));
+    p._g = g;
   });
   function selectTab(btn){
     tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected','false'));
     panels.querySelectorAll('.panel').forEach(p=>{p.classList.remove('on'); p.querySelectorAll('video').forEach(v=>v.pause());});
     btn.setAttribute('aria-selected','true');
     const p = document.getElementById(btn.getAttribute('aria-controls')); p.classList.add('on');
-    p.querySelectorAll('video.lazyv').forEach(v=>{ load(v); if(!reduce) v.play().catch(()=>{}); });
+    p.querySelectorAll('video.lazyv').forEach(v=>{ load(v); playV(v); });
   }
   tabs.addEventListener('click', e=>{ const b=e.target.closest('.tab'); if(b) selectTab(b); });
   tabs.addEventListener('keydown', e=>{
@@ -578,16 +857,30 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:13.5px;border-top:1px so
     if(j!==null){ all[j].focus(); selectTab(all[j]); e.preventDefault(); }
   });
 
-  /* ---------- lazy videos: load + play only while visible ---------- */
+  /* ---------- lazy videos: load + play only while visible; the nav toggle pauses every video ---------- */
+  let vidsOn = true; try { vidsOn = localStorage.getItem('l2s-videos') !== 'off'; } catch(e) {}
+  function playV(v){ if(!vidsOn) return; v.muted = true; const pr = v.play(); if (pr) pr.catch(()=>{}); }
   function load(v){ const s=v.querySelector('source[data-src]'); if(s){ s.src=s.dataset.src; s.removeAttribute('data-src'); v.load(); } }
   const vio = new IntersectionObserver(es=>es.forEach(en=>{
     const v=en.target;
-    if(en.isIntersecting && v.closest('.panel')?.classList.contains('on')!==false){ load(v); if(!reduce) v.play().catch(()=>{}); }
+    if(en.isIntersecting && v.closest('.panel,.dset')?.classList.contains('on')!==false){ load(v); playV(v); }
     else v.pause();
   }),{rootMargin:'120px'});
   document.querySelectorAll('video.lazyv').forEach(v=>vio.observe(v));
+  panels.querySelectorAll('.panel').forEach(p=>showExample(p, p._g, 0));
   const hv = document.getElementById('heroVid');
-  if (!reduce) { hv.play().catch(()=>{}); new IntersectionObserver(es=>es.forEach(en=>en.isIntersecting?hv.play().catch(()=>{}):hv.pause())).observe(hv); }
+  playV(hv); new IntersectionObserver(es=>es.forEach(en=>en.isIntersecting?playV(hv):hv.pause())).observe(hv);
+  const vt = document.getElementById('vidToggle');
+  function setVids(on){
+    vidsOn = on; try { localStorage.setItem('l2s-videos', on?'on':'off'); } catch(e) {}
+    vt.setAttribute('aria-pressed', on?'false':'true'); const lab = on?'Pause all videos':'Play all videos'; vt.setAttribute('aria-label', lab); vt.title = lab;
+    document.querySelectorAll('video').forEach(v=>{
+      if (!on) { v.pause(); return; }
+      const r = v.getBoundingClientRect(), vis = r.bottom > -120 && r.top < innerHeight + 120 && v.offsetParent !== null;
+      if (v === hv || (vis && v.closest('.panel,.dset')?.classList.contains('on') !== false)) { if (v.classList.contains('lazyv')) load(v); playV(v); }
+    });
+  }
+  vt.addEventListener('click', ()=>setVids(!vidsOn)); setVids(vidsOn);
 
   /* ---------- reveals ---------- */
   const rio = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); rio.unobserve(en.target);} }),{threshold:.14});
@@ -617,6 +910,119 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:13.5px;border-top:1px so
     '<span class="pt b" style="left:'+X(b)+'" title="baseline '+b.toFixed(3)+'"></span><span class="pt o" style="left:'+X(o)+'" title="Loop2Scenic '+o.toFixed(3)+'"></span>'+
     '</span><span class="d"><span style="color:#6b7480;font-weight:500">'+b.toFixed(3)+' → </span>'+o.toFixed(3)+'</span></div>').join('')+
     '<div class="dl" aria-hidden="true"><span></span><span class="ax ticks">'+[.65,.70,.75,.80].map(v=>'<span style="left:'+X(v)+'">'+v.toFixed(2)+'</span>').join('')+'</span><span></span></div>';
+
+
+  /* ---------- appendix results: data copied from the appendix tables (see build/supp_results.json) ---------- */
+  const SUPP = {"modality_fa": {"methods": ["ChatScene", "ScenicNL", "NL2Scenic", "Chat2Scenic", "Loop2Scenic"], "rows": {"Text": [29.6, 29.5, 38.6, 60.9, 85.4], "Text + image": [26.8, 25.7, 26.0, 61.7, 86.2], "Image": [22.1, 17.6, 26.7, 50.6, 78.7], "Text + video": [15.5, 29.1, 11.2, 53.5, 80.3], "Video": [17.9, 13.8, 17.0, 45.8, 70.4], "All": [22.4, 23.1, 23.9, 54.5, 80.2]}}, "sq_coverage": {"x": [0.6, 0.8, 0.9, 1.0], "series": {"ChatScene": [23.6, 15.2, 8.0, 4.8], "ScenicNL": [24.0, 16.8, 11.6, 6.4], "NL2Scenic": [25.6, 21.2, 17.2, 13.6], "Chat2Scenic": [58.8, 45.2, 28.8, 18.4], "Loop2Scenic, 3 rounds": [85.2, 58.8, 32.0, 19.6], "Loop2Scenic, 5 rounds": [87.6, 60.4, 34.4, 21.2]}}, "ladder": {"steps": [["Generation only (no seed, no visual loop)", 60.1], ["+ visual loop without seed retrieval (3 rounds)", 70.9], ["+ seed retrieval, 50-seed database (3 rounds)", 78.4], ["+ seed retrieval, 200-seed database (3 rounds)", 79.0], ["+ five rounds", 80.2]], "notes": {"visual loop": "+10.8, 95% CI [7.6, 14.2]", "50 vs 200 seeds": "-0.6, 95% CI [-2.5, 1.3]"}}, "critic_controls": {"rows": [["Critic-guided, 3 rounds", 79.5, 4.7], ["Regeneration without critic", 77.3, 16.8], ["Random repair, critic eval.", 77.0, 11.3], ["Single blind regeneration", 76.9, 10.7], ["Random repair without critic", 74.7, 15.4]], "cols": ["FA", "flagged layers that regress (%)"]}, "backbones": {"rows": [["Qwen3.8-Max", 80.2, "API"], ["Qwen3.8-Flash", 75.1, "API", "available-case, 249 judged outputs"], ["Qwen3.8-27B", 75.0, "local, NVFP4, 23.3 GiB"], ["DeepSeek-V4.1-Flash", 74.7, "API"], ["Gemma-4-31B-it", 74.5, "local, W4A16, 27.9 GiB"], ["Nemotron-3-Nano-Omni", 70.9, "local, NVFP4, 24.3 GiB"]]}, "retrieval_hit1": {"cols": ["Text", "Video", "Text + video"], "rows": {"Qwen3-VL-Emb-2B (deployed)": [36.0, 18.5, 78.0], "Qwen3-VL-Emb-8B": [43.5, 45.5, 89.5], "gemini-emb-2": [57.0, 51.0, 97.0], "all-MiniLM-L6-v2": [42.5, 3.0, 35.5], "bge-m3": [52.0, 4.0, 46.0], "Qwen3-Emb-0.6B": [44.0, 3.0, 20.0], "Qwen3-Emb-4B": [49.5, 4.0, 32.5], "Qwen3-Emb-8B": [67.0, 5.0, 46.0]}}, "judge": {"alpha": {"Development": [0.815, "[0.742, 0.872]", 254], "Generator transfer": [0.775, "[0.61, 0.89]", 85], "Cross-method": [0.84, "[0.71, 0.92]", 99]}, "mean_sq": {"Development": [0.861, 0.868], "Generator transfer": [0.89, 0.888], "Cross-method": [0.85, 0.846]}}}, DDS = {"nr": {"SAC": {"ChatScene": [-27.4, true], "ScenicNL": [-4.5, false], "NL2Scenic": [-22.7, true], "Chat2Scenic": [-3.8, false]}, "PPO": {"ChatScene": [-19.3, true], "ScenicNL": [-8.3, false], "NL2Scenic": [-28.5, true], "Chat2Scenic": [-2.9, false]}, "TD3": {"ChatScene": [-13.8, true], "ScenicNL": [3.2, false], "NL2Scenic": [-17.9, true], "Chat2Scenic": [4.2, false]}, "SimLingo": {"ChatScene": [-3.0, false], "ScenicNL": [-6.6, false], "NL2Scenic": [-11.7, false], "Chat2Scenic": [-6.8, false]}, "ORION": {"ChatScene": [0.4, false], "ScenicNL": [1.9, false], "NL2Scenic": [-20.8, true], "Chat2Scenic": [2.3, false]}, "OpenDriveVLA": {"ChatScene": [-2.8, false], "ScenicNL": [-3.9, false], "NL2Scenic": [-12.8, true], "Chat2Scenic": [-4.8, false]}}, "r": {"SAC": {"ChatScene": [-24.6, true], "ScenicNL": [-3.8, false], "NL2Scenic": [-18.3, true], "Chat2Scenic": [-2.0, false]}, "PPO": {"ChatScene": [-18.9, true], "ScenicNL": [-8.3, false], "NL2Scenic": [-26.6, true], "Chat2Scenic": [-3.3, false]}, "TD3": {"ChatScene": [-15.2, true], "ScenicNL": [5.3, false], "NL2Scenic": [-8.8, false], "Chat2Scenic": [5.1, false]}, "SimLingo": {"ChatScene": [-1.1, false], "ScenicNL": [-6.4, false], "NL2Scenic": [-14.9, true], "Chat2Scenic": [-6.2, false]}, "ORION": {"ChatScene": [-2.7, false], "ScenicNL": [3.8, false], "NL2Scenic": [-22.1, true], "Chat2Scenic": [0.6, false]}, "OpenDriveVLA": {"ChatScene": [-4.0, false], "ScenicNL": [-4.3, false], "NL2Scenic": [-15.8, true], "Chat2Scenic": [-3.8, false]}}}, DRIVE = [{"id": "right_turn_with_obj_from_left_turning_right", "scene": 0, "text": "The ego car executes a right turn at the intersection. Simultaneously, an adversarial object approaching from the left also makes a right turn.", "eps": {"simlingo|nr": {"file": "s0_simlingo_nr", "outcome": "collision", "t": 13.0}, "orion|nr": {"file": "s0_orion_nr", "outcome": "collision", "t": 25.6}, "opendrivevla|nr": {"file": "s0_opendrivevla_nr", "outcome": "collision", "t": 8.8}, "simlingo|rx": {"file": "s0_simlingo_rx", "outcome": "no collision", "t": 30.1}, "orion|rx": {"file": "s0_orion_rx", "outcome": "no collision", "t": 30.1}, "opendrivevla|rx": {"file": "s0_opendrivevla_rx", "outcome": "collision", "t": 8.7}}}, {"id": "pass_obj_left_moving_toward_turning_left", "scene": 1, "text": "The ego car is positioned at the intersection. It passes an adversarial object on the left that is moving towards the ego while turning left.", "eps": {"simlingo|nr": {"file": "s1_simlingo_nr", "outcome": "no collision", "t": 30.1}, "orion|nr": {"file": "s1_orion_nr", "outcome": "no collision", "t": 30.1}, "opendrivevla|nr": {"file": "s1_opendrivevla_nr", "outcome": "collision", "t": 8.2}, "simlingo|rx": {"file": "s1_simlingo_rx", "outcome": "collision", "t": 14.6}, "orion|rx": {"file": "s1_orion_rx", "outcome": "no collision", "t": 30.1}, "opendrivevla|rx": {"file": "s1_opendrivevla_rx", "outcome": "collision", "t": 5.6}}}, {"id": "NHTSA_PreCrash_20", "scene": 1, "text": "Vehicle is going straight in an urban area, in daylight, under clear weather conditions, at a non-junction with a posted speed limit of 55 mph or more; and closes in on a lead vehicle moving at lower constant speed", "eps": {"simlingo|nr": {"file": "s2_simlingo_nr", "outcome": "no collision", "t": 22.1}, "orion|nr": {"file": "s2_orion_nr", "outcome": "no collision", "t": 30.1}, "opendrivevla|nr": {"file": "s2_opendrivevla_nr", "outcome": "collision", "t": 6.8}, "simlingo|rx": {"file": "s2_simlingo_rx", "outcome": "no collision", "t": 22.9}, "orion|rx": {"file": "s2_orion_rx", "outcome": "no collision", "t": 30.1}, "opendrivevla|rx": {"file": "s2_opendrivevla_rx", "outcome": "collision", "t": 6.7}}}];
+  const BASE = '#8B95A1', OURS = '#1D5FAD';
+  // explorer tabs
+  const xt = document.getElementById('xtabs');
+  xt.addEventListener('click', e=>{ const b=e.target.closest('.tab'); if(!b) return;
+    xt.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected','false')); b.setAttribute('aria-selected','true');
+    document.querySelectorAll('#more-results .xpanel').forEach(x=>x.classList.toggle('on', x.id===b.getAttribute('aria-controls'))); });
+  // 1) per-modality bar matrix
+  (function(){
+    const M = SUPP.modality_fa, meth = M.methods;
+    let h = '<table class="bm"><thead><tr><th>Modality</th>'+meth.map((m,i)=>'<th class="'+(i===4?'ours':'')+'">'+m+'</th>').join('')+'</tr></thead><tbody>';
+    Object.entries(M.rows).forEach(([mod, vals])=>{
+      h += '<tr class="'+(mod==='All'?'all':'')+'"><td>'+mod+'</td>'+vals.map((v,i)=>'<td class="'+(i===4?'ours':'')+'"><div class="cb" role="img" aria-label="'+meth[i]+' '+v.toFixed(1)+'"><i style="width:'+v+'%"></i><span>'+v.toFixed(1)+'</span></div></td>').join('')+'</tr>';
+    });
+    document.getElementById('modTable').innerHTML = h + '</tbody></table>';
+  })();
+  // 2) coverage line chart
+  (function(){
+    const C = SUPP.sq_coverage, W = 760, H = 320, L = 46, R = 230, T = 14, B = 40;
+    const xs = C.x, xp = i => L + i*(W-L-R)/(xs.length-1), yp = v => T + (100-v)/100*(H-T-B);
+    let g = '';
+    for (let v=0; v<=100; v+=20) g += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yp(v)+'" y2="'+yp(v)+'" stroke="'+(v?'#eef1f4':'#e3e7ec')+'"/><text x="'+(L-8)+'" y="'+(yp(v)+4)+'" text-anchor="end" font-size="11.5" fill="#6b7480">'+v+'</text>';
+    xs.forEach((x,i)=> g += '<text x="'+xp(i)+'" y="'+(H-B+18)+'" text-anchor="middle" font-size="11.5" fill="#6b7480">SQ ≥ '+x.toFixed(1)+'</text>');
+    const names = Object.keys(C.series), labels = [];
+    names.forEach(n=>{
+      const ours = n.startsWith('Loop2Scenic'), five = n.endsWith('5 rounds'), col = ours ? (five ? OURS : '#7ea6d8') : BASE;
+      const pts = C.series[n].map((v,i)=>xp(i)+','+yp(v)).join(' ');
+      g += '<polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="'+(five?2.6:ours?2:1.6)+'" '+(ours&&!five?'stroke-dasharray="5 4"':'')+' stroke-linejoin="round"/>';
+      C.series[n].forEach((v,i)=> g += '<circle cx="'+xp(i)+'" cy="'+yp(v)+'" r="'+(five?4.2:3.2)+'" fill="'+col+'" stroke="#fff" stroke-width="1.5"><title>'+n+': '+v+'% at SQ ≥ '+xs[i]+'</title></circle>');
+      labels.push({n, y: yp(C.series[n][xs.length-1]), y0: yp(C.series[n][xs.length-1]), v: C.series[n][xs.length-1], col, bold: five});
+    });
+    // right-end labels with simple collision avoidance
+    labels.sort((a,b)=>a.y-b.y); const GAP = 15, YMAX = H-B-10;
+    for (let i=1;i<labels.length;i++) if (labels[i].y-labels[i-1].y<GAP) labels[i].y = labels[i-1].y+GAP;
+    if (labels.length && labels[labels.length-1].y > YMAX) { labels[labels.length-1].y = YMAX; for (let i=labels.length-2;i>=0;i--) if (labels[i+1].y-labels[i].y<GAP) labels[i].y = labels[i+1].y-GAP; }
+    // leader lines from the last point to a dodged label
+    labels.forEach(l=>{ if (Math.abs(l.y-l.y0)>1) g += '<line x1="'+(W-R+5)+'" y1="'+l.y0+'" x2="'+(W-R+12)+'" y2="'+l.y+'" stroke="#c3cad3" stroke-width="1"/>'; });
+    labels.forEach(l=> g += '<text x="'+(W-R+15)+'" y="'+(l.y+4)+'" font-size="12" fill="'+(l.col===BASE?'#47515c':l.col)+'" font-weight="'+(l.bold?700:500)+'">'+l.n+' ('+l.v+')</text>');
+    document.getElementById('covChart').innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Coverage at fixed quality thresholds for all methods">'+g+'</svg>'+
+      '<details class="tv"><summary>Show as table</summary><div class="tscroll"><table class="data"><thead><tr><th>Method</th>'+xs.map(x=>'<th>SQ ≥ '+x.toFixed(1)+'</th>').join('')+'</tr></thead><tbody>'+
+      names.map(n=>'<tr class="'+(n.endsWith('5 rounds')?'ours':'')+'"><td>'+n+'</td>'+C.series[n].map(v=>'<td>'+v.toFixed(1)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>';
+  })();
+  // horizontal bars helper
+  function hbars(id, items, max){
+    document.getElementById(id).innerHTML = items.map(it=>'<div class="r'+(it.ours?' ours':'')+'"><span class="nm">'+it.name+(it.tag||'')+'</span><span class="tr"><span class="fl" style="width:'+(it.v/max*100)+'%"></span></span><span class="v">'+(it.int?String(it.v):it.v.toFixed(1))+(it.sub?'<small>'+it.sub+'</small>':'')+'</span></div>').join('');
+  }
+<!-- R3:failjs -->
+  hbars('failBars', [{"name": "ChatScene", "v": 73, "int": true, "ours": false, "sub": "of 250 executed"}, {"name": "ScenicNL", "v": 74, "int": true, "ours": false, "sub": "of 250 executed"}, {"name": "NL2Scenic", "v": 66, "int": true, "ours": false, "sub": "of 250 executed"}, {"name": "Chat2Scenic", "v": 163, "int": true, "ours": false, "sub": "of 250 executed"}, {"name": "Loop2Scenic", "v": 250, "int": true, "ours": true, "sub": "of 250 executed"}], 250);
+<!-- /R3:failjs -->
+  // 3) ladder
+  const LADSUB = ['', '+10.8 [7.6, 14.2] vs. generation only', '+7.5 [3.7, 11.3] vs. visual loop without seeds', '+8.1 [4.3, 12.0] vs. visual loop without seeds', '+9.3 [5.5, 13.1] vs. visual loop without seeds'];
+  hbars('ladder', SUPP.ladder.steps.map((s,i)=>({name:s[0], v:s[1], sub:LADSUB[i], ours:i===4})), 100);
+  // 4) critic controls
+  hbars('criFA', SUPP.critic_controls.rows.map((r,i)=>({name:r[0], v:r[1], ours:i===0})), 100);
+  hbars('criDown', SUPP.critic_controls.rows.map((r,i)=>({name:r[0], v:r[2], ours:i===0})), 20);
+  // 5) backbones
+  hbars('bbChart', SUPP.backbones.rows.map((r,i)=>({name:r[0]+(r[0]==='Qwen3.8-Flash'?'†':''), v:r[1], ours:i===0, tag:'<span class="tag'+(r[2].startsWith('local')?' local':'')+'">'+(r[2].startsWith('local')?'open weights, local':'API')+'</span>'})), 100);
+  // 6) retrieval heatmap (sequential blue)
+  (function(){
+    const Rt = SUPP.retrieval_hit1, mix = (a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t)), lo=[238,244,251], hi=[29,95,173];
+    let h = '<table class="heat"><thead><tr><th class="rl">Encoder</th>'+Rt.cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>';
+    Object.entries(Rt.rows).forEach(([n, vals], r)=>{
+      if (r===3) h += '<tr><td colspan="4" style="height:10px"></td></tr>';
+      h += '<tr><th class="rl">'+n+'</th>'+vals.map((v,c)=>{ const col=mix(lo,hi,v/100); const dark=v>55;
+        return '<td class="'+(r===0&&c===2?'dep':'')+'" style="background:rgb('+col+');color:'+(dark?'#fff':'#16202b')+'">'+v.toFixed(1)+'</td>'; }).join('')+'</tr>';
+    });
+    document.getElementById('retHeat').innerHTML = h + '</tbody></table><p class="xnote">Top three rows: native multimodal encoders. Bottom five: text-only encoders.</p>';
+  })();
+  // 7) judge
+  (function(){
+    const J = SUPP.judge;
+    document.getElementById('judgeTiles').innerHTML = Object.entries(J.alpha).map(([k,[a,ci,n]])=>'<div class="card tile"><div class="h">'+k+'</div><b>'+a.toFixed(3)+'</b><span>Krippendorff\'s α, 95% interval '+ci+' · '+n+' scored outputs</span></div>').join('');
+    document.getElementById('judgeMeans').innerHTML = '<table class="data"><thead><tr><th>Setting</th><th>Human</th><th>Judge</th></tr></thead><tbody>'+
+      Object.entries(J.mean_sq).map(([k,[hu,ju]])=>'<tr><td>'+k+'</td><td>'+hu.toFixed(3)+'</td><td>'+ju.toFixed(3)+'</td></tr>').join('')+'</tbody></table>'+
+      '<p class="xnote">Development: 254 recordings over 96 scenarios. Generator transfer: a generation run excluded from judge development. Cross-method: 99 outputs of Loop2Scenic and the four baselines.</p>';
+  })();
+  // 8) delta-DS diverging heatmaps
+  (function(){
+    const pols = ['SAC','PPO','TD3','SimLingo','ORION','OpenDriveVLA'], bases = ['ChatScene','ScenicNL','NL2Scenic','Chat2Scenic'];
+    const neg=[29,95,173], mid=[242,243,245], pos=[194,86,47], mix=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t));
+    const color = v => v<0 ? mix(mid,neg,Math.min(1,-v/30)) : mix(mid,pos,Math.min(1,v/30));
+    document.getElementById('ddsHeat').innerHTML = [['nr','Non-reactive traffic'],['r','Reactive traffic']].map(([m,title])=>{
+      let h = '<div><div style="font-weight:600;margin-bottom:8px">'+title+'</div><div class="tscroll"><table class="heat"><thead><tr><th class="rl">Policy</th>'+bases.map(b=>'<th>'+b+'</th>').join('')+'</tr></thead><tbody>';
+      pols.forEach((pl,i)=>{ if(i===3) h += '<tr><td colspan="5" style="height:8px"></td></tr>';
+        h += '<tr><th class="rl">'+pl+'</th>'+bases.map(b=>{ const [v,sig]=DDS[m][pl][b]; const dark=Math.abs(v)>13;
+          return '<td class="'+(sig?'sig':'')+'" style="background:rgb('+color(v)+');color:'+(dark?'#fff':'#16202b')+'" title="'+pl+' vs '+b+': '+(v>0?'+':'')+v.toFixed(1)+' DS'+(sig?', interval excludes zero':'')+'">'+(v>0?'+':'')+v.toFixed(1)+'</td>'; }).join('')+'</tr>'; });
+      return h + '</tbody></table></div></div>';
+    }).join('');
+  })();
+  // 9) closed-loop episode grids
+  (function(){
+    const P = [['simlingo','SimLingo'],['orion','ORION'],['opendrivevla','OpenDriveVLA']], MODES = [['nr','Non-reactive'],['rx','Reactive']];
+    const icoX = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    const icoOK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    const pick = document.getElementById('dpick'), sets = document.getElementById('dsets');
+    DRIVE.forEach((d,k)=>{
+      const b = document.createElement('button'); b.type='button'; b.textContent = (k+1); b.setAttribute('aria-pressed', k===0?'true':'false'); pick.appendChild(b);
+      let h = '<div class="dset'+(k===0?' on':'')+'" style="display:'+(k===0?'block':'none')+'"><p class="qline">'+esc(d.text)+'</p><div class="dgrid"><div class="corner"></div>'+P.map(p=>'<div class="ch">'+p[1]+'</div>').join('');
+      MODES.forEach(([m,ml])=>{ h += '<div class="rh">'+ml+'</div>';
+        P.forEach(([pk,pl])=>{ const e = d.eps[pk+'|'+m]; const col = e.outcome==='collision';
+          h += '<div class="dcell"><video class="lazyv" muted loop playsinline preload="none" poster="assets/drive/'+e.file+'.jpg" aria-label="'+pl+', '+ml.toLowerCase()+' traffic: '+e.outcome+'"><source data-src="assets/drive/'+e.file+'.mp4" type="video/mp4"></video>'+
+               '<span class="badge '+(col?'col':'ok')+'">'+(col?icoX:icoOK)+(col?'Collision at '+e.t.toFixed(1)+' s':'No collision')+'</span></div>'; }); });
+      sets.insertAdjacentHTML('beforeend', h + '</div></div>');
+      b.addEventListener('click', ()=>{
+        pick.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed', i===k?'true':'false'));
+        sets.querySelectorAll('.dset').forEach((x,i)=>{ x.classList.toggle('on', i===k); x.style.display = i===k?'block':'none'; x.querySelectorAll('video').forEach(v=>{ if(i===k){ load(v); playV(v); } else v.pause(); }); });
+      });
+    });
+    sets.querySelectorAll('video.lazyv').forEach(v=>vio.observe(v));
+  })();
 
   /* ---------- nav ---------- */
   const nav=document.getElementById('nav');
